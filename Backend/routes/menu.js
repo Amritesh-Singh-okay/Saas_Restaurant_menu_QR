@@ -7,7 +7,7 @@ const route = express.Router()
 
 route.post('/addMenuItem', authMiddleware, async (req, res) => {
     try {
-        const { name, price, category } = req.body
+        let { name, price, category } = req.body
 
         if ((!name || name.trim() === "")) {
             return res.status(400).send("name cant be empty")
@@ -39,6 +39,82 @@ route.post('/addMenuItem', authMiddleware, async (req, res) => {
         return res.status(500).send("something went wrong")
     }
 
+})
+
+route.put('/updateMenuItem/:id', authMiddleware, async (req, res) => {
+    try {
+        const itemId = req.params.id
+        let { name, price, category, isAvailable } = req.body
+
+        const item = await menuItem.findById(itemId)
+
+        if (!item) {
+            return res.status(404).send("Not Found")
+        }
+
+        if (req.user.id != item.restaurantId.toString()) {
+            return res.status(403).send("Forbidden")
+        }
+
+        if (name !== undefined) {
+            if (name.trim() === "") {
+                return res.status(400).send("Name cannot be empty");
+            }
+            item.name = name.trim()
+        }
+
+        if (price != undefined) {
+            const numericPrice = Number(price);
+            if (isNaN(numericPrice) || numericPrice <= 0) {
+                return res.status(400).send("Price must be a valid positive number");
+            }
+            item.price = numericPrice
+        }
+
+        if (category !== undefined) {
+            item.category = category
+        }
+
+        if (isAvailable !== undefined) {
+            item.isAvailable = isAvailable
+        }
+
+        await item.save();
+
+        return res.status(200).json({
+            message: "Menu item updated successfully",
+            item
+        });
+    } catch (error) {
+        console.error("Update error:", error);
+        return res.status(500).send("Internal server error");
+    }
+
+})
+
+route.delete('/deleteMenuItem/:id', authMiddleware, async (req, res) => {
+
+    try {
+        const itemId = req.params.id
+
+        const item = await menuItem.findById(itemId)
+
+        if (!item) {
+            return res.status(404).send("not found")
+        }
+
+        if (req.user.id !== item.restaurantId.toString()) {
+            return res.status(403).send("forbidden")
+        }
+
+        await item.deleteOne()
+
+        return res.status(200).send("Menu item deleted successfully")
+
+    } catch (error) {
+        console.error("Delete error:", error);
+        return res.status(500).send("Internal server error");
+    }
 })
 
 export default route
