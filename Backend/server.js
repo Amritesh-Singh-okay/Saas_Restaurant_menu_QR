@@ -3,6 +3,7 @@ import cors from "cors"
 import mongoose from 'mongoose'
 
 import authroute from './routes/auth.js'
+import MenuItemroute from './routes/menu.js'
 
 import dotenv from "dotenv"
 dotenv.config();
@@ -13,6 +14,7 @@ const port = 5000
 app.use(cors())
 
 app.use("/api/auth",authroute)
+app.use("/api/menu",MenuItemroute)
 
 mongoose.connect(process.env.MONGO_URI)
     .then(()=>(console.log("Mongo atlas is connected")))
