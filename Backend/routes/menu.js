@@ -117,4 +117,20 @@ route.delete('/deleteMenuItem/:id', authMiddleware, async (req, res) => {
     }
 })
 
+route.get('/:restaurantId', async (req, res) => {
+    try {
+        const restaurantId = req.params.restaurantId
+
+        const menu = await menuItem.find({
+            restaurantId: restaurantId
+        }).select("name price category isAvailable")
+
+        res.status(200).json(menu)
+
+    } catch (error) {
+        console.error("Public menu error:", error);
+        return res.status(500).send("Internal server error");
+    }
+})
+
 export default route
