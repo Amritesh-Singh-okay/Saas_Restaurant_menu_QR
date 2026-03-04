@@ -30,7 +30,7 @@ route.post('/login', async (req, res) => {
         //     return res.status(401).send("Invalid email or password")
         // }
         if (!users_details || !(await bcrypt.compare(password, users_details.password))) {
-            return res.status(401).send("Invalid email or password");
+            return res.status(401).json({"message":"Invalid email or password"});
         }
 
         const token = jwt.sign({
