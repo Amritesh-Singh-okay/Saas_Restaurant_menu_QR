@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-const navigate = useNavigate()
+
 
 const Login = () => {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("");
+  const navigate = useNavigate()
 
   const handleEmail = (e) => {
     setEmail(e.target.value)
@@ -35,6 +36,7 @@ const Login = () => {
       })
     } catch (error) {
       setError("Something went wrong :")
+      return
     }
     console.log("res => ", res);
     const data = await res.json()
