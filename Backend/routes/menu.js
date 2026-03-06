@@ -132,5 +132,20 @@ route.get('/:restaurantId', async (req, res) => {
         return res.status(500).send("Internal server error");
     }
 })
+route.get('/',authMiddleware, async (req, res) => {
+    try {
+        const restaurantId = req.user.id
+
+        const menu = await menuItem.find({
+            restaurantId: restaurantId
+        }).select("name price category isAvailable")
+
+        res.status(200).json(menu)
+
+    } catch (error) {
+        console.error("menu error:", error);
+        return res.status(500).send("Internal server error");
+    }
+})
 
 export default route
