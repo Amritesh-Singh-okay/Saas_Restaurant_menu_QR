@@ -1,11 +1,15 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from 'react-router-dom';
 import MenuList from "./MenuList";
+import AddMenuItemForm from "./AddMenuItemForm";
 
 const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
 
+  function addMenuItems (newItem) {
+    setMenu(prev=>[...prev,newItem])
+  }
   useEffect(() => {
 
     const fetchdata = async () => {
@@ -36,7 +40,8 @@ const Dashboard = () => {
 
   return (
     <div>
-      {<MenuList menu={menu} />}
+      <AddMenuItemForm addMenuItems={addMenuItems}/>
+      <MenuList menu={menu} />
     </div>
   )
 }

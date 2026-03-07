@@ -10,17 +10,17 @@ route.post('/addMenuItem', authMiddleware, async (req, res) => {
         let { name, price, category } = req.body
 
         if ((!name || name.trim() === "")) {
-            return res.status(400).send("name cant be empty")
+            return res.status(400).json({ message: "name cant be empty" })
         }
 
         if (price === undefined || price === null) {
-            return res.status(400).send("Price is required");
+            return res.status(400).json({ message: "Price is required" });
         }
 
         price = Number(price);
 
         if (isNaN(price) || price <= 0) {
-            return res.status(400).send("Price must be a valid positive number");
+            return res.status(400).json({ message: "Price must be a valid positive number" });
         }
 
 
@@ -33,10 +33,16 @@ route.post('/addMenuItem', authMiddleware, async (req, res) => {
             category: category
         })
         await instance.save()
-        return res.status(201).send("New menuItem created");
+        return res.status(201).json({
+            _id: instance._id,
+            name:name,
+            price:price,
+            category:category,
+            isAvailable:true
+        });
     } catch (error) {
         console.error("error => ", error)
-        return res.status(500).send("something went wrong")
+        return res.status(500).json({ message: "something went wrong" })
     }
 
 })
@@ -49,16 +55,16 @@ route.put('/updateMenuItem/:id', authMiddleware, async (req, res) => {
         const item = await menuItem.findById(itemId)
 
         if (!item) {
-            return res.status(404).send("Not Found")
+            return res.status(404).json({ message: "Not Found" })
         }
 
         if (req.user.id != item.restaurantId.toString()) {
-            return res.status(403).send("Forbidden")
+            return res.status(403).json({ message: "Forbidden" })
         }
 
         if (name !== undefined) {
             if (name.trim() === "") {
-                return res.status(400).send("Name cannot be empty");
+                return res.status(400).json({ message: "Name cannot be empty" });
             }
             item.name = name.trim()
         }
@@ -66,7 +72,7 @@ route.put('/updateMenuItem/:id', authMiddleware, async (req, res) => {
         if (price != undefined) {
             const numericPrice = Number(price);
             if (isNaN(numericPrice) || numericPrice <= 0) {
-                return res.status(400).send("Price must be a valid positive number");
+                return res.status(400).json({ message: "Price must be a valid positive number" });
             }
             item.price = numericPrice
         }
@@ -87,7 +93,7 @@ route.put('/updateMenuItem/:id', authMiddleware, async (req, res) => {
         });
     } catch (error) {
         console.error("Update error:", error);
-        return res.status(500).send("Internal server error");
+        return res.status(500).json({ message: "Internal server error" });
     }
 
 })
@@ -100,20 +106,20 @@ route.delete('/deleteMenuItem/:id', authMiddleware, async (req, res) => {
         const item = await menuItem.findById(itemId)
 
         if (!item) {
-            return res.status(404).send("not found")
+            return res.status(404).json({ message: "not found" })
         }
 
         if (req.user.id !== item.restaurantId.toString()) {
-            return res.status(403).send("forbidden")
+            return res.status(403).json({ message: "forbidden" })
         }
 
         await item.deleteOne()
 
-        return res.status(200).send("Menu item deleted successfully")
+        return res.status(200).json({ message: "Menu item deleted successfully" })
 
     } catch (error) {
         console.error("Delete error:", error);
-        return res.status(500).send("Internal server error");
+        return res.status(500).json({ message: "Internal server error" });
     }
 })
 
@@ -129,7 +135,7 @@ route.get('/:restaurantId', async (req, res) => {
 
     } catch (error) {
         console.error("Public menu error:", error);
-        return res.status(500).send("Internal server error");
+        return res.status(500).json({ message: "Internal server error" });
     }
 })
 route.get('/',authMiddleware, async (req, res) => {
@@ -144,7 +150,7 @@ route.get('/',authMiddleware, async (req, res) => {
 
     } catch (error) {
         console.error("menu error:", error);
-        return res.status(500).send("Internal server error");
+        return res.status(500).json({ message: "Internal server error" });
     }
 })
 

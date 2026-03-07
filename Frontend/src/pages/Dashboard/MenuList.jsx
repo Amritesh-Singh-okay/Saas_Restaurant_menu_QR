@@ -1,7 +1,7 @@
-const MenuList = ({ menu }) => {
+const MenuList = ( {menu} ) => {
     return (
         <div>
-            {menu.length() === 0 ? (<p>there is not menu item added yet</p>) : (menu.map(item => {
+            {menu.length === 0 ? (<p>there is not menu item added yet</p>) : (menu.map(item => {
                 return <div key={item._id} >
                     <div>{item.name}</div>
                     <div>{item.price}</div>

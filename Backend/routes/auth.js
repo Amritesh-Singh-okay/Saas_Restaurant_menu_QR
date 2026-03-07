@@ -15,7 +15,7 @@ route.post('/login', async (req, res) => {
         const { email, password } = req.body
 
         if ((!email || email.trim() === "") || (!password || password.trim() === "")) {
-            return res.status(400).send("password or email cant be empty")
+            return res.status(400).json({ message: "password or email cant be empty" })
         }
 
         const users_details = await Restaurant.findOne({ email: email })
@@ -44,7 +44,7 @@ route.post('/login', async (req, res) => {
         res.status(200).json({token})
     } catch (error) {
         console.error("error => ", error)
-        res.status(500).send("An error occurred during login")
+        res.status(500).json({ message: "An error occurred during login" })
 
     }
 })
@@ -60,7 +60,7 @@ route.post('/register', async (req, res) => {
         const { name, email, password } = req.body
         // res.send(email)
         if (!passwordRegex.test(password)) {
-            return res.status(400).send("Password must be 8-12 characters long and contain at least one number")
+            return res.status(400).json({ message: "Password must be 8-12 characters long and contain at least one number" })
         }
 
         const exists = await Restaurant.exists({ email: email })
@@ -68,7 +68,7 @@ route.post('/register', async (req, res) => {
         if (exists) {
             // res.send("user already exists")
             // return 0;
-            return res.status(400).send("User already exists");
+            return res.status(400).json({ message: "User already exists" });
         } else {
             const hash_pass = await bcrypt.hash(password, saltRounds)
 
@@ -78,12 +78,12 @@ route.post('/register', async (req, res) => {
                 name: name
             })
             await instance.save()
-            return res.status(201).send("New user created");
+            return res.status(201).json({ message: "New user created" });
 
         }
     } catch (error) {
         console.error("Error in /register route: ", error)
-        res.status(500).send("An error occurred during registration")
+        res.status(500).json({ message: "An error occurred during registration" })
     }
 })
 
