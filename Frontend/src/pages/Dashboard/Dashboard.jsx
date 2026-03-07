@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from 'react-router-dom';
+import MenuList from "./MenuList";
 
 const Dashboard = () => {
   const navigate = useNavigate()
@@ -35,15 +36,7 @@ const Dashboard = () => {
 
   return (
     <div>
-      {menu.map(item => {
-        return <div key={item._id} >
-          <div>{item.name}</div>
-          <div>{item.price}</div>
-          <div>{item.category}</div>
-          <div>Available: {item.isAvailable ? "Yes" : "No"}</div>
-        </div>
-
-      })}
+      {<MenuList menu={menu} />}
     </div>
   )
 }
