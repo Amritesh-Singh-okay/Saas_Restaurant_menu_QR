@@ -78,6 +78,9 @@ route.put('/updateMenuItem/:id', authMiddleware, async (req, res) => {
         }
 
         if (category !== undefined) {
+            if(category.trim()===""){
+                return res.status(400).json({message:"category cannot be empty"})
+            }
             item.category = category
         }
 

@@ -2,10 +2,21 @@ import { useEffect, useState } from "react"
 import { useNavigate } from 'react-router-dom';
 import MenuList from "./MenuList";
 import AddMenuItemForm from "./AddMenuItemForm";
+import EditMenuItemForm from "./EditMenuItemForm";
 
 const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
+  const [editingItem, setEditingItem] = useState(null)
+
+  function updateMenuItem(updatedItem){
+    setMenu(perv =>
+      perv.map(item=>(
+        item._id === updatedItem._id?updatedItem:item
+      ))
+    )
+
+  }
 
   function addMenuItems(newItem) {
     setMenu(prev => [...prev, newItem])
@@ -61,7 +72,12 @@ const Dashboard = () => {
   return (
     <div>
       <AddMenuItemForm addMenuItems={addMenuItems} />
-      <MenuList menu={menu} deleteMenuItem={deleteMenuItem} />
+      <MenuList menu={menu} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
+      {editingItem && (<EditMenuItemForm 
+        item={editingItem}
+        close={setEditingItem}
+        updatedItem={updateMenuItem}
+      />)}
     </div>
   )
 }

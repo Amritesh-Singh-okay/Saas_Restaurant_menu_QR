@@ -2,7 +2,7 @@ import { useState } from "react"
 
 const AddMenuItemForm = ({ addMenuItems }) => {
   const [name, setName] = useState("")
-  const [price, setPrice] = useState(0)
+  const [price, setPrice] = useState("")
   const [category, setCategory] = useState("")
   const [error, setError] = useState("")
 
@@ -44,7 +44,7 @@ const AddMenuItemForm = ({ addMenuItems }) => {
           <input
             type="text"
             id='name'
-            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 rounded-md p-2 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={name}
             required
             onChange={(e) => setName(e.target.value)}
@@ -56,7 +56,7 @@ const AddMenuItemForm = ({ addMenuItems }) => {
           <input
             type="number"
             id='price'
-            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 rounded-md p-2  text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={price}
             required
             onChange={(e) => setPrice(e.target.value)}
@@ -68,7 +68,7 @@ const AddMenuItemForm = ({ addMenuItems }) => {
           <input
             type="text"
             id='category'
-            className="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-300 rounded-md p-2  text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={category}
             required
             onChange={(e) => setCategory(e.target.value)}

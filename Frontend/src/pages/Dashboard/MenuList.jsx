@@ -1,4 +1,10 @@
-const MenuList = ({ menu, deleteMenuItem }) => {
+import { useState } from "react";
+
+
+const MenuList = ({ menu, deleteMenuItem,setEditingItem}) => {
+
+    
+
   return (
     <div className="max-w-7xl mx-auto px-6 py-12">
       <div className="flex justify-between items-center mb-10">
@@ -44,26 +50,39 @@ const MenuList = ({ menu, deleteMenuItem }) => {
               </div>
 
               <div className="flex items-center justify-between mt-auto pt-6 border-t border-gray-50">
-                {/* Delete Button */}
-                <button 
-                  onClick={() => deleteMenuItem(item._id)}
-                  className="flex items-center gap-2 text-gray-400 hover:text-red-500 font-medium text-sm transition-colors group"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                  Remove
-                </button>
+                <div className="flex gap-4">
+                  {/* Edit Button */}
+                  <button 
+                    onClick={() => setEditingItem(item)}
+                    className="flex items-center gap-1.5 text-gray-400 hover:text-blue-500 font-medium text-sm transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Edit
+                  </button>
 
-                {/* Zomato-style Add button */}
-                <button className="bg-white text-red-500 border border-red-200 shadow-sm hover:bg-red-50 px-8 py-2 rounded-xl font-bold text-sm transition-all active:scale-95">
-                  ADD
-                </button>
+                  {/* Delete Button */}
+                  <button 
+                    onClick={() => deleteMenuItem(item._id)}
+                    className="flex items-center gap-1.5 text-gray-400 hover:text-red-500 font-medium text-sm transition-colors"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    Remove
+                  </button>
+                </div>
               </div>
             </div>
           ))}
         </div>
       )}
+      {/* {editingItem && (<EditMenuItemForm 
+        item={editingItem}
+        close={setEditingItem}
+
+      />)} */}
     </div>
   );
 };
