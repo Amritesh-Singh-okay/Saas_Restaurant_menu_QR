@@ -3,6 +3,7 @@ import Login from "./pages/Login"
 import Register from "./pages/Register"
 import Dashboard from "./pages/Dashboard/Dashboard"
 import ProtectedRoute from "./components/ProtectedRoute"
+import PublicMenu from "./pages/public/PublicMenu"
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Dashboard />
         </ProtectedRoute>
       } />
+      <Route path="/menu/:restaurantId" element={<PublicMenu/>} />
     </Routes>
   )
 }
