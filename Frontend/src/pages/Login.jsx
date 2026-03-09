@@ -21,7 +21,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("")
-    if(!password || !email){
+    if (!password || !email) {
       setError("email or password cant be empty")
       return
     }
@@ -54,28 +54,40 @@ const Login = () => {
 
 
   return (
-    <form onSubmit={handleSubmit} >
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <label htmlFor="email">email</label>
-      <input
-        type="email"
-        id='email'
-        value={email}
-        onChange={handleEmail}
-        required
-      />
+    <div className="flex justify-center items-center min-h-screen bg-[#40513B]">
+      <form onSubmit={handleSubmit} className="bg-[#628141] p-8 rounded-lg shadow-lg w-full max-w-sm flex flex-col gap-4 border border-[#E5D9B6]/10">
+        <h2 className="text-2xl font-bold text-[#E5D9B6] text-center mb-2">Login</h2>
+        {error && <p className="text-red-300 text-sm text-center font-medium">{error}</p>}
+        
+        <div className="flex flex-col gap-1">
+          <label htmlFor="email" className="text-sm font-semibold text-[#E5D9B6]">email</label>
+          <input
+            type="email"
+            id='email'
+            value={email}
+            onChange={handleEmail}
+            required
+            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 rounded-md px-3 py-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+          />
+        </div>
 
-      <label htmlFor="password">password</label>
-      <input
-        type="password"
-        id='password'
-        value={password}
-        onChange={handlePassword}
-        required
-      />
+        <div className="flex flex-col gap-1">
+          <label htmlFor="password" className="text-sm font-semibold text-[#E5D9B6]">password</label>
+          <input
+            type="password"
+            id='password'
+            value={password}
+            onChange={handlePassword}
+            required
+            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 rounded-md px-3 py-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+          />
+        </div>
 
-      <button type="submit" >login</button>
-    </form>
+        <button type="submit" className="mt-4 w-full bg-[#E67E22] hover:opacity-90 text-[#40513B] font-bold py-2 px-4 rounded-md transition-opacity">
+          login
+        </button>
+      </form>
+    </div>
   )
 }
 

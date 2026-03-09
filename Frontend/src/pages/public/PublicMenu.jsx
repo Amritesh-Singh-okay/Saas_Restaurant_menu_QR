@@ -35,19 +35,49 @@ const PublicMenu = () => {
     
 
   return (
-    <div>
-        {loading && <p>Loading menu...</p>}
+    <div className="min-h-screen bg-[#40513B] py-12 px-4 flex flex-col items-center">
+      <div className="w-full max-w-4xl bg-[#628141] rounded-2xl shadow-2xl border border-[#E5D9B6]/10 p-8">
+        <h1 className="text-4xl font-extrabold text-[#E5D9B6] text-center mb-10 tracking-tight">Our Menu</h1>
 
-        {error && <p className="text-red-500 text-sm font-medium">{error}</p>}
-        {!loading && menu.length ===0?"Menu is empty":menu.map(item=>(
-        <div key={item._id} >
-            <div>{item.name}</div>
-            <div>{item.price}</div>
-            <div>{item.category}</div>
-            <div>{item.isAvailable?"Available":"not Available"}</div>
-        </div>
-      ))}
-      
+        {loading && (
+          <div className="flex justify-center items-center py-20">
+            <p className="text-[#E5D9B6] text-lg font-medium animate-pulse">Loading amazing dishes...</p>
+          </div>
+        )}
+
+        {error && (
+          <div className="bg-[#E67E22]/10 border border-[#E67E22]/50 rounded-xl p-4 mb-6 text-center">
+            <p className="text-[#E67E22] font-semibold">{error}</p>
+          </div>
+        )}
+
+        {!loading && menu.length === 0 ? (
+          <div className="text-center py-16">
+            <p className="text-[#E5D9B6]/70 text-xl font-medium">Menu is currently empty.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {!loading && menu.map(item => (
+              <div key={item._id} className="bg-[#40513B] rounded-xl p-6 border border-[#E5D9B6]/10 flex flex-col justify-between hover:border-[#E67E22]/50 transition-colors">
+                  <div className="flex justify-between items-start mb-3">
+                    <div>
+                      <span className="bg-[#628141] text-[#E5D9B6] text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-widest border border-[#E5D9B6]/20">
+                        {item.category}
+                      </span>
+                      <h3 className="text-xl font-bold text-[#E5D9B6] mt-2 capitalize">{item.name}</h3>
+                    </div>
+                    <span className="text-xl font-bold text-[#E67E22]">${item.price}</span>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-[#E5D9B6]/10 flex items-center">
+                    <span className={`text-sm font-medium ${item.isAvailable ? 'text-[#E5D9B6]' : 'text-red-400 opacity-70'}`}>
+                      {item.isAvailable ? "Available to order" : "Currently Unavailable"}
+                    </span>
+                  </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

@@ -12,17 +12,19 @@ const Dashboard = () => {
   const [editingItem, setEditingItem] = useState(null)
 
   const token = localStorage.getItem("token")
-  const decoded = jwtDecode(token)
-// const restaurantId = decoded.id
+  let decoded = { id: "" }
+  if (token) {
+    try {
+      decoded = jwtDecode(token)
+    } catch(e) {}
+  }
 
-
-  function updateMenuItem(updatedItem){
+  function updateMenuItem(updatedItem) {
     setMenu(perv =>
-      perv.map(item=>(
-        item._id === updatedItem._id?updatedItem:item
+      perv.map(item => (
+        item._id === updatedItem._id ? updatedItem : item
       ))
     )
-
   }
 
   function addMenuItems(newItem) {
@@ -31,7 +33,6 @@ const Dashboard = () => {
   const deleteMenuItem = async (id) => {
     let res
     try {
-      // const token = localStorage.getItem("token")
       res = await fetch(`http://localhost:5000/api/menu/deleteMenuItem/${id}`, {
         method: 'DELETE',
         headers: {
@@ -46,13 +47,11 @@ const Dashboard = () => {
     } catch (error) {
       console.error(error)
     }
-
   }
-  useEffect(() => {
 
+  useEffect(() => {
     const fetchdata = async () => {
       try {
-        // const token = localStorage.getItem("token")
         const res = await fetch(`http://localhost:5000/api/menu`, {
           method: 'GET',
           headers: {
@@ -61,7 +60,6 @@ const Dashboard = () => {
           },
         })
         if (!res.ok) {
-          // localStorage.removeItem("token")
           return navigate('/');
         }
         const data = await res.json()
@@ -71,21 +69,41 @@ const Dashboard = () => {
       }
     }
     fetchdata()
-
-
   }, [navigate])
 
-
   return (
-    <div>
-      <AddMenuItemForm addMenuItems={addMenuItems} />
-      <MenuList menu={menu} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
-      {editingItem && (<EditMenuItemForm 
+    <div className="min-h-screen bg-[#40513B] py-10 px-4 flex flex-col items-center">
+      <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-stretch">
+        
+        {/* Left Side: Explore Menu */}
+        <div className="w-full lg:w-2/3 bg-[#628141] rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col">
+          <MenuList menu={menu} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
+        </div>
+        
+        {/* Right Side: Add Item and QR Code */}
+        <div className="w-full lg:w-1/3 flex flex-col gap-8 flex-1">
+          {/* Add Item Box */}
+          <div className="flex-1 bg-[#628141] rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col">
+             <AddMenuItemForm addMenuItems={addMenuItems} />
+          </div>
+          
+          {/* QR Code Box */}
+          <div className="flex-1 bg-[#628141] p-6 rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col items-center justify-center">
+             <h3 className="text-xl font-bold text-[#E5D9B6] mb-4">Menu QR Code</h3>
+             <div className="p-4 bg-[#E5D9B6] rounded-xl inline-block" >
+                 <QRCode value={`http://localhost:5173/menu/${decoded.id}`} size={180} fgColor="#40513B" bgColor="#E5D9B6" />
+             </div>
+             <p className="text-[#E5D9B6]/70 text-sm mt-4 text-center">Customers can scan this to view your menu</p>
+          </div>
+        </div>
+
+      </div>
+      
+      {editingItem && (<EditMenuItemForm
         item={editingItem}
         close={setEditingItem}
         updatedItem={updateMenuItem}
       />)}
-      <div className="p-4 bg-white" ><QRCode value={`http://localhost:5173/menu/${decoded.id}`} /></div>
     </div>
   )
 }

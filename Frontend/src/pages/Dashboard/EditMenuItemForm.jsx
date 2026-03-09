@@ -37,44 +37,43 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
         <div className="fixed inset-0 z-50 flex">
 
             <div
-                className="absolute inset-0 bg-black/40"
+                className="absolute inset-0 bg-black/60"
                 onClick={() => close(null)}
             />
 
+            <div className="relative ml-auto w-full max-w-md h-full bg-[#628141] shadow-xl border-l border-[#E5D9B6]/10 p-8 overflow-y-auto">
 
-            <div className="relative ml-auto w-full max-w-md h-full bg-white shadow-xl p-8 overflow-y-auto">
-
-                <h2 className="text-2xl text-black font-bold mb-6">Edit Menu Item</h2>
+                <h2 className="text-2xl text-[#E5D9B6] font-bold mb-6">Edit Menu Item</h2>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
                     {error && (
-                        <p className="text-red-500 text-sm">{error}</p>
+                        <p className="text-[#E67E22] text-sm">{error}</p>
                     )}
 
                     <div>
-                        <label className="text-sm text-gray-600">Name</label>
+                        <label className="text-sm text-[#E5D9B6]">Name</label>
                         <input
-                            className="w-full border text-black rounded-lg px-3 py-2 mt-1"
+                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
                     </div>
 
                     <div>
-                        <label className="text-sm text-gray-600">Price</label>
+                        <label className="text-sm text-[#E5D9B6]">Price</label>
                         <input
                             type="number"
-                            className="w-full border text-black rounded-lg px-3 py-2 mt-1"
+                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
                             value={price}
                             onChange={(e) => setPrice(e.target.value)}
                         />
                     </div>
 
                     <div>
-                        <label className="text-sm text-gray-600">Category</label>
+                        <label className="text-sm text-[#E5D9B6]">Category</label>
                         <input
-                            className="w-full border text-black rounded-lg px-3 py-2 mt-1"
+                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
                         />
@@ -85,14 +84,15 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
                             type="checkbox"
                             checked={isAvailable}
                             onChange={(e) => setIsAvailable(e.target.checked)}
+                            className="w-4 h-4 cursor-pointer accent-[#E67E22]"
                         />
-                        <span className="text-sm text-gray-700">Available</span>
+                        <span className="text-sm text-[#E5D9B6]">Available</span>
                     </div>
 
                     <div className="flex gap-3 mt-6">
                         <button
                             type="submit"
-                            className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600"
+                            className="flex-1 bg-[#E67E22] text-[#40513B] font-bold px-4 py-2 rounded-lg hover:bg-orange-500 focus:outline-none transition-colors"
                         >
                             Save
                         </button>
@@ -100,7 +100,7 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
                         <button
                             type="button"
                             onClick={() => close(null)}
-                            className="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300"
+                            className="flex-1 bg-[#40513B] text-[#E5D9B6] border border-[#E5D9B6]/30 font-bold px-4 py-2 rounded-lg hover:bg-opacity-80 transition-colors"
                         >
                             Cancel
                         </button>

@@ -34,17 +34,17 @@ const AddMenuItemForm = ({ addMenuItems }) => {
     setCategory("")
   }
   return (
-    <div className="max-w-md mx-auto my-8 p-6 bg-white rounded-lg shadow-md border border-gray-200">
-      <h2 className="text-xl font-bold mb-4 text-gray-800">Add New Menu Item</h2>
+    <div className="flex-1 w-full mx-auto p-6 flex flex-col justify-center">
+      <h2 className="text-xl font-bold mb-4 text-[#E5D9B6] text-center">Add New Menu Item</h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        {error && <p className="text-red-500 text-sm font-medium">{error}</p>}
-        
+        {error && <p className="text-[#E67E22] text-sm font-medium text-center">{error}</p>}
+
         <div className="flex flex-col">
-          <label htmlFor="name" className="text-sm font-semibold text-gray-600 mb-1">Name</label>
+          <label htmlFor="name" className="text-sm font-semibold text-[#E5D9B6] mb-1">Name</label>
           <input
             type="text"
             id='name'
-            className="border border-gray-300 rounded-md p-2 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-[#E5D9B6]/30 bg-[#40513B] rounded-md p-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
             value={name}
             required
             onChange={(e) => setName(e.target.value)}
@@ -52,11 +52,11 @@ const AddMenuItemForm = ({ addMenuItems }) => {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="price" className="text-sm font-semibold text-gray-600 mb-1">Price</label>
+          <label htmlFor="price" className="text-sm font-semibold text-[#E5D9B6] mb-1">Price</label>
           <input
             type="number"
             id='price'
-            className="border border-gray-300 rounded-md p-2  text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-[#E5D9B6]/30 bg-[#40513B] rounded-md p-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
             value={price}
             required
             onChange={(e) => setPrice(e.target.value)}
@@ -64,20 +64,20 @@ const AddMenuItemForm = ({ addMenuItems }) => {
         </div>
 
         <div className="flex flex-col">
-          <label htmlFor="category" className="text-sm font-semibold text-gray-600 mb-1">Category</label>
+          <label htmlFor="category" className="text-sm font-semibold text-[#E5D9B6] mb-1">Category</label>
           <input
             type="text"
             id='category'
-            className="border border-gray-300 rounded-md p-2  text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-[#E5D9B6]/30 bg-[#40513B] rounded-md p-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
             value={category}
             required
             onChange={(e) => setCategory(e.target.value)}
           />
         </div>
 
-        <button 
-          type="submit" 
-          className="mt-2 bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
+        <button
+          type="submit"
+          className="mt-4 bg-[#E67E22] text-[#40513B] font-bold py-2 px-4 rounded-md hover:bg-orange-500 transition-colors w-full"
         >
           Submit Item
         </button>
