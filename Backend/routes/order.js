@@ -34,13 +34,17 @@ router.post("/orders", async (req, res) => {
 
     await order.save();
 
+    const io = req.app.get("socketio")
+    const room = "restaurant_"+restaurantId
+    io.to(room).emit("new_order", order)
+
     res.status(201).json({
       message: "Order placed successfully",
       orderNumber: nextOrderNumber
     });
 
   } catch (error) {
-    res.status(500).json({ message: "Server error"});
+    res.status(500).json({ message: "Server error" });
   }
 });
 

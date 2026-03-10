@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { io } from "socket.io-client"
 import { jwtDecode } from "jwt-decode"
 const Orders = () => {
 
@@ -15,9 +16,14 @@ const Orders = () => {
         } catch (e) { }
     }
 
+
     //temp
     restaurantId = "69a1a024ce8651a83ebca701"
 
+
+    
+    
+    
     async function getOrders() {
         let res
         setError("")
@@ -33,9 +39,21 @@ const Orders = () => {
         if (!res.ok) {
             return setError(data.message || "Something went wrong")
         }
-
+        
         setOrders(data)
     }
+    useEffect(() => {
+        const socket = io("http://localhost:5000")
+        socket.emit("join_restaurant",restaurantId)
+        socket.on("new_order", () => {
+            console.log("New order received")
+            getOrders()
+        })
+
+        return () => {
+            socket.disconnect()
+        }
+    },[restaurantId])
     useEffect(() => {
         getOrders()
     }, [])

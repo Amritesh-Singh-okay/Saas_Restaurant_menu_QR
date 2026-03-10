@@ -1,34 +1,60 @@
 import express from 'express'
 import cors from "cors"
 import mongoose from 'mongoose'
+import http from "http"
+import { Server } from "socket.io"
+import dotenv from "dotenv"
+
+dotenv.config();
 
 import authroute from './routes/auth.js'
 import MenuItemroute from './routes/menu.js'
 import orderroute from './routes/order.js'
 
-import dotenv from "dotenv"
-dotenv.config();
-
 const app = express()
-app.use(express.json())
-const port = 5000
+const port = process.env.PORT || 5000
+
 app.use(cors())
+app.use(express.json())
+
+const server = http.createServer(app)
+const io = new Server(server, {
+  cors: {
+    origin: "*"
+  }
+})
+app.set("socketio", io);
+io.on("connection", (socket) => {
+  console.log("Client connected:", socket.id)
+  socket.on("join_restaurant",(restaurantId)=>{
+    const room = "restaurant_" + restaurantId;
+    socket.join(room);
+    console.log(`Socket ${socket.id} joined ${room}`);
+  } )
+
+  socket.on("disconnect", () => {
+    console.log("Client disconnected:", socket.id);
+  });
+})
+
+
 
 app.use("/api/auth",authroute)
 app.use("/api/menu",MenuItemroute)
 app.use("/api",orderroute)
-
-mongoose.connect(process.env.MONGO_URI)
-    .then(()=>(console.log("Mongo atlas is connected")))
-    .catch((err) => (console.error("MongoDB connection error ❌", err)))
-
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World!' })
   console.log("server rannnnnn");
 })
 
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+mongoose.connect(process.env.MONGO_URI)
+    .then(()=>(console.log("Mongo atlas is connected")))
+    .catch((err) => (console.error("MongoDB connection error ❌", err)))
+
+
+
+server.listen(port, () => {
+  console.log(`🚀 Server running on port ${port}`);
+});
 
