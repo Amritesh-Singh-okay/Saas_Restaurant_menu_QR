@@ -4,6 +4,7 @@ import Register from "./pages/Register"
 import Dashboard from "./pages/Dashboard/Dashboard"
 import ProtectedRoute from "./components/ProtectedRoute"
 import PublicMenu from "./pages/public/PublicMenu"
+import Order from "./pages/Dashboard/Orders"
 
 
 function App() {
@@ -17,6 +18,11 @@ function App() {
       <Route path="/dashboard" element={
         <ProtectedRoute>
           <Dashboard />
+        </ProtectedRoute>
+      } />
+      <Route path="/dashboard/order" element={
+        <ProtectedRoute>
+          <Order/>
         </ProtectedRoute>
       } />
       <Route path="/menu/:restaurantId" element={<PublicMenu/>} />
