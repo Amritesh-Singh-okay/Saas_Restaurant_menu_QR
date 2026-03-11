@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
-
+import { useCart } from "../../context/CartContext.jsx"
 
 
 
 const PublicMenu = () => {
   const [menu, setMenu] = useState([])
   const [loading, setLoading] = useState(true)
-  const [cart, setCart] = useState([])
+  const { cart, AddToCart,decrease } = useCart();
   const [error, setError] = useState("")
   const { restaurantId } = useParams()
 
@@ -33,33 +33,6 @@ const PublicMenu = () => {
     getMenu()
 
   }, [restaurantId])
-
-  const handleAdd = (itemid) => {
-    setCart(prev =>
-      prev.map((item) => {
-        if (item.menuId === itemid) {
-          return { ...item, quantity: item.quantity + 1 }
-
-        }
-        return item
-      })
-    )
-  }
-  const handleSub = (itemid) => {
-    setCart(prev =>
-      prev.map((item) => {
-        if (item.menuId === itemid) {
-          return { ...item, quantity: item.quantity - 1 }
-
-        }
-        return item
-      })
-        .filter(item => item.quantity > 0)
-    )
-  }
-  const handleAddToCart = (id, name, price) => {
-    setCart(prev => [...prev, { menuId: id, name: name, price: price, quantity: 1 }])
-  }
 
   useEffect(() => {
     console.log(cart);
@@ -110,14 +83,14 @@ const PublicMenu = () => {
                 <div>
                   {cart.some(c => c.menuId === item._id) ?
                     <div>
-                      <button onClick={() => handleAdd(item._id)}>+1</button>
+                      <button onClick={() => AddToCart(item._id)}>+1</button>
                       <span className="text-[#E5D9B6] font-bold">
                         {cart.find(c => c.menuId === item._id)?.quantity || 0}
                       </span>
-                      <button onClick={() => handleSub(item._id)}>-1</button>
+                      <button onClick={() => decrease(item._id)}>-1</button>
                     </div>
                     :
-                    <button onClick={() => handleAddToCart(item._id, item.name, item.price)}>Add to cart</button>}
+                    <button onClick={() => AddToCart(item._id, item.name, item.price)}>Add to cart</button>}
                 </div>
               </div>
             ))}
