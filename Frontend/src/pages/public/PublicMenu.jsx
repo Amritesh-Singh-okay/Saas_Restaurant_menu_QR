@@ -1,38 +1,72 @@
-import { useState,useEffect } from "react"
+import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
 
 
 
 
 const PublicMenu = () => {
-    const [menu, setMenu] = useState([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState("")
-    const {restaurantId} = useParams()
+  const [menu, setMenu] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [cart, setCart] = useState([])
+  const [error, setError] = useState("")
+  const { restaurantId } = useParams()
 
-    useEffect(() => {
-      async function getMenu() {
-        setLoading(true)
-        let res
-        try {
-            res = await fetch(`http://localhost:5000/api/menu/${restaurantId}`, {
-              method: 'GET',
-            })
-            const data = await res.json()
-            if(!res.ok){
-                return setError(data.message || "something went wrong")
-            }
-            setMenu(data)
-        } catch (error) {
-            setError("something went wrong")
-        }finally{
-            setLoading(false)
+  useEffect(() => {
+    async function getMenu() {
+      setLoading(true)
+      let res
+      try {
+        res = await fetch(`http://localhost:5000/api/menu/${restaurantId}`, {
+          method: 'GET',
+        })
+        const data = await res.json()
+        if (!res.ok) {
+          return setError(data.message || "something went wrong")
         }
+        setMenu(data)
+      } catch (error) {
+        setError("something went wrong")
+      } finally {
+        setLoading(false)
       }
-      getMenu()
-      
-    }, [restaurantId])
-    
+    }
+    getMenu()
+
+  }, [restaurantId])
+
+  const handleAdd = (itemid) => {
+    setCart(prev =>
+      prev.map((item) => {
+        if (item.menuId === itemid) {
+          return { ...item, quantity: item.quantity + 1 }
+
+        }
+        return item
+      })
+    )
+  }
+  const handleSub = (itemid) => {
+    setCart(prev =>
+      prev.map((item) => {
+        if (item.menuId === itemid) {
+          return { ...item, quantity: item.quantity - 1 }
+
+        }
+        return item
+      })
+        .filter(item => item.quantity > 0)
+    )
+  }
+  const handleAddToCart = (id, name, price) => {
+    setCart(prev => [...prev, { menuId: id, name: name, price: price, quantity: 1 }])
+  }
+
+  useEffect(() => {
+    console.log(cart);
+
+  }, [cart])
+
+
 
   return (
     <div className="min-h-screen bg-[#40513B] py-12 px-4 flex flex-col items-center">
@@ -59,20 +93,32 @@ const PublicMenu = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {!loading && menu.map(item => (
               <div key={item._id} className="bg-[#40513B] rounded-xl p-6 border border-[#E5D9B6]/10 flex flex-col justify-between hover:border-[#E67E22]/50 transition-colors">
-                  <div className="flex justify-between items-start mb-3">
-                    <div>
-                      <span className="bg-[#628141] text-[#E5D9B6] text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-widest border border-[#E5D9B6]/20">
-                        {item.category}
-                      </span>
-                      <h3 className="text-xl font-bold text-[#E5D9B6] mt-2 capitalize">{item.name}</h3>
-                    </div>
-                    <span className="text-xl font-bold text-[#E67E22]">${item.price}</span>
-                  </div>
-                  <div className="mt-4 pt-4 border-t border-[#E5D9B6]/10 flex items-center">
-                    <span className={`text-sm font-medium ${item.isAvailable ? 'text-[#E5D9B6]' : 'text-red-400 opacity-70'}`}>
-                      {item.isAvailable ? "Available to order" : "Currently Unavailable"}
+                <div className="flex justify-between items-start mb-3">
+                  <div>
+                    <span className="bg-[#628141] text-[#E5D9B6] text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-widest border border-[#E5D9B6]/20">
+                      {item.category}
                     </span>
+                    <h3 className="text-xl font-bold text-[#E5D9B6] mt-2 capitalize">{item.name}</h3>
                   </div>
+                  <span className="text-xl font-bold text-[#E67E22]">${item.price}</span>
+                </div>
+                <div className="mt-4 pt-4 border-t border-[#E5D9B6]/10 flex items-center">
+                  <span className={`text-sm font-medium ${item.isAvailable ? 'text-[#E5D9B6]' : 'text-red-400 opacity-70'}`}>
+                    {item.isAvailable ? "Available to order" : "Currently Unavailable"}
+                  </span>
+                </div>
+                <div>
+                  {cart.some(c => c.menuId === item._id) ?
+                    <div>
+                      <button onClick={() => handleAdd(item._id)}>+1</button>
+                      <span className="text-[#E5D9B6] font-bold">
+                        {cart.find(c => c.menuId === item._id)?.quantity || 0}
+                      </span>
+                      <button onClick={() => handleSub(item._id)}>-1</button>
+                    </div>
+                    :
+                    <button onClick={() => handleAddToCart(item._id, item.name, item.price)}>Add to cart</button>}
+                </div>
               </div>
             ))}
           </div>
