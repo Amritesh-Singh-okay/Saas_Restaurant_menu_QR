@@ -41,7 +41,6 @@ router.post("/orders", async (req, res) => {
         quantity: cartItem.quantity
       }
     })
-
     // get last order number
     const lastOrder = await Order
       .findOne({ restaurantId })

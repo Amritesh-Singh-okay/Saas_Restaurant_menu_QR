@@ -21,7 +21,7 @@ const MenuList = ({ menu, deleteMenuItem, setEditingItem }) => {
           {menu.map((item) => (
             <div
               key={item._id}
-              className="bg-[#40513B] border border-[#E5D9B6]/10 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-[#E67E22]/50 transition-all duration-300 transform flex flex-col justify-between min-h-[12rem]"
+              className="bg-[#40513B] border border-[#E5D9B6]/10 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-[#E67E22]/50 transition-all duration-300 transform flex flex-col justify-between min-h-48"
             >
               <div>
                 <div className="flex justify-between items-start mb-4">

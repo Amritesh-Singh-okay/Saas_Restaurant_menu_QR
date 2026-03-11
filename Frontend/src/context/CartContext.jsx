@@ -1,28 +1,32 @@
-import { createContext, useContext, useState,useEffect } from "react"
+import { createContext, useContext, useState, useEffect } from "react"
 
 const CartContext = createContext()
 
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState(()=>{
+  const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("cart")
-    return savedCart?JSON.parse(savedCart):[]
+    return savedCart ? JSON.parse(savedCart) : []
   })
 
-  const AddToCart = (id,name,price)=>{
-    setCart(prev=>{
+  const clearCart = () => {
+    setCart([])
+  }
+
+  const AddToCart = (id, name, price) => {
+    setCart(prev => {
       const existingItem = prev.find(item => item.menuId === id);
 
       if (existingItem) {
-      return prev.map(item =>
-        item.menuId === id ? { ...item, quantity: item.quantity + 1 } : item
-      );
-    }
+        return prev.map(item =>
+          item.menuId === id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
 
-    return [...prev, { menuId: id, name: name, price: price, quantity: 1 }]
+      return [...prev, { menuId: id, name: name, price: price, quantity: 1 }]
     })
   }
 
-  const decrease  = (itemid) => {
+  const decrease = (itemid) => {
     setCart(prev =>
       prev.map((item) => {
         if (item.menuId === itemid) {
@@ -35,12 +39,12 @@ export const CartProvider = ({ children }) => {
     )
   }
   useEffect(() => {
-    localStorage.setItem("cart",JSON.stringify(cart))
+    localStorage.setItem("cart", JSON.stringify(cart))
   }, [cart])
-  
+
 
   return (
-    <CartContext.Provider value={{ cart,AddToCart,decrease }}>
+    <CartContext.Provider value={{ cart, AddToCart, decrease,clearCart }}>
       {children}
     </CartContext.Provider>
   )

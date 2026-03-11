@@ -15,15 +15,6 @@ const Orders = () => {
             restaurantId = decoded.id
         } catch (e) { }
     }
-
-
-    //temp
-    restaurantId = "69a1a024ce8651a83ebca701"
-
-
-    
-    
-    
     async function getOrders() {
         let res
         setError("")
@@ -39,12 +30,12 @@ const Orders = () => {
         if (!res.ok) {
             return setError(data.message || "Something went wrong")
         }
-        
+
         setOrders(data)
     }
     useEffect(() => {
         const socket = io("http://localhost:5000")
-        socket.emit("join_restaurant",restaurantId)
+        socket.emit("join_restaurant", restaurantId)
         socket.on("new_order", () => {
             console.log("New order received")
             getOrders()
@@ -53,7 +44,7 @@ const Orders = () => {
         return () => {
             socket.disconnect()
         }
-    },[restaurantId])
+    }, [restaurantId])
     useEffect(() => {
         getOrders()
     }, [])
@@ -77,7 +68,17 @@ const Orders = () => {
         if (!res.ok) {
             return setError(data.message || "Something went wrong")
         }
-        await getOrders()
+        if (status === "completed") {
+
+            await getOrders()
+
+            setTimeout(() => {
+                setOrders(prev => prev.filter(o => o._id !== orderID))
+            }, 5000)
+
+        } else {
+            await getOrders()
+        }
     }
 
 
