@@ -6,16 +6,41 @@ const router = express.Router();
 
 router.post("/orders", async (req, res) => {
   try {
-    const { menuId, customerName, items, totalPrice } = req.body;
+    const { customerName, items } = req.body;
 
-    // find menu item to get restaurantId
-    const menu = await MenuItem.findById(menuId);
-
-    if (!menu) {
-      return res.status(404).json({ message: "Menu item not found" });
+    if(!items || items.length===0){
+      return res.status(400).json({ message: "Cart is empty" })
     }
 
-    const restaurantId = menu.restaurantId;
+    const menuIds = items.map(item=>item.menuId)
+
+    const menuItems = await MenuItem.find({_id:{$in:menuIds}}) 
+
+    if (menuItems.length === 0) {
+      return res.status(404).json({ message: "Menu items not found" });
+    }
+
+    const restaurantId = menuItems[0].restaurantId
+
+    let totalPrice = 0
+
+    const orderItems = items.map(cartItem=>{
+      const menu = menuItems.find( m => m._id.toString() === cartItem.menuId)
+
+      if (!menu) {
+        throw new Error("Menu item not found");
+      }
+
+      const itemTotal = menu.price*cartItem.quantity
+      totalPrice+=itemTotal
+
+      return {
+        menuItemId:menu._id,
+        name: menu.name,
+        price: menu.price,
+        quantity: cartItem.quantity
+      }
+    })
 
     // get last order number
     const lastOrder = await Order
@@ -26,9 +51,9 @@ router.post("/orders", async (req, res) => {
 
     const order = new Order({
       restaurantId,
-      customerName,
+      customerName: customerName?.trim() || "Guest",
       orderNumber: nextOrderNumber,
-      items,
+      items:orderItems,
       totalPrice
     });
 
