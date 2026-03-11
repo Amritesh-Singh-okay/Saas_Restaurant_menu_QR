@@ -1,9 +1,12 @@
-import { createContext, useContext, useState } from "react"
+import { createContext, useContext, useState,useEffect } from "react"
 
 const CartContext = createContext()
 
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState(()=>{
+    const savedCart = localStorage.getItem("cart")
+    return savedCart?JSON.parse(savedCart):[]
+  })
 
   const AddToCart = (id,name,price)=>{
     setCart(prev=>{
@@ -31,6 +34,10 @@ export const CartProvider = ({ children }) => {
         .filter(item => item.quantity > 0)
     )
   }
+  useEffect(() => {
+    localStorage.setItem("cart",JSON.stringify(cart))
+  }, [cart])
+  
 
   return (
     <CartContext.Provider value={{ cart,AddToCart,decrease }}>

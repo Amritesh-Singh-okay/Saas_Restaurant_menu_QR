@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { useCart } from "../../context/CartContext.jsx"
+import { Link } from "react-router-dom"
 
 
 
 const PublicMenu = () => {
   const [menu, setMenu] = useState([])
   const [loading, setLoading] = useState(true)
-  const { cart, AddToCart,decrease } = useCart();
+  const { cart, AddToCart, decrease } = useCart();
   const [error, setError] = useState("")
   const { restaurantId } = useParams()
 
@@ -45,6 +46,11 @@ const PublicMenu = () => {
     <div className="min-h-screen bg-[#40513B] py-12 px-4 flex flex-col items-center">
       <div className="w-full max-w-4xl bg-[#628141] rounded-2xl shadow-2xl border border-[#E5D9B6]/10 p-8">
         <h1 className="text-4xl font-extrabold text-[#E5D9B6] text-center mb-10 tracking-tight">Our Menu</h1>
+        <Link to="/cart">
+          <button>
+            View Cart ({cart.length})
+          </button>
+        </Link>
 
         {loading && (
           <div className="flex justify-center items-center py-20">
