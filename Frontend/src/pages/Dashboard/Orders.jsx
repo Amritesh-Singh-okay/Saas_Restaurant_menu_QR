@@ -39,17 +39,22 @@ const Orders = () => {
     }
     
     useEffect(() => {
-        const socket = io(`${API}`)
-        socket.emit("join_restaurant", restaurantId)
-        socket.on("new_order", () => {
-            console.log("New order received")
-            getOrders()
-        })
+    const socket = io(API, {
+        transports: ["websocket"],
+        withCredentials: true
+    })
 
-        return () => {
-            socket.disconnect()
-        }
-    }, [restaurantId])
+    socket.emit("join_restaurant", restaurantId)
+
+    socket.on("new_order", () => {
+        console.log("New order received")
+        getOrders()
+    })
+
+    return () => {
+        socket.disconnect()
+    }
+}, [restaurantId])
     
     useEffect(() => {
         getOrders()
