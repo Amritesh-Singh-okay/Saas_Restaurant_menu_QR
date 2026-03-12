@@ -85,6 +85,19 @@ const Register = () => {
         <button type="submit" className="mt-4 w-full bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black text-lg py-3 px-4 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wide">
           Register
         </button>
+
+        <div className="text-center mt-2">
+          <p className="text-[#2F3D2B] font-bold text-sm">
+            Already have an account?{' '}
+            <button
+              type="button"
+              onClick={() => navigate('/login')}
+              className="text-[#E67E22] hover:text-[#2F3D2B] underline decoration-[3px] underline-offset-2 transition-colors font-black uppercase tracking-wide"
+            >
+              Login here
+            </button>
+          </p>
+        </div>
       </form>
     </div>
   )
