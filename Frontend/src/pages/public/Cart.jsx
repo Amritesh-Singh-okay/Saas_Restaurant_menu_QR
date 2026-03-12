@@ -1,6 +1,7 @@
 import { useCart } from "../../context/CartContext.jsx"
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API } from "../../config/api"
 
 const Cart = () => {
     const { cart, AddToCart, decrease, clearCart } = useCart();
@@ -22,7 +23,7 @@ const Cart = () => {
         const customerName = name?.trim() || "Guest"
 
         try {
-            const res = await fetch("http://localhost:5000/api/orders", {
+            const res = await fetch(`${API}/api/orders`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -6,6 +6,9 @@ import EditMenuItemForm from "./EditMenuItemForm";
 import { jwtDecode } from "jwt-decode"
 import QRCode from "react-qr-code"
 
+import { API } from "../../config/api"
+const APP_URL = import.meta.env.VITE_APP_URL
+
 const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
@@ -33,7 +36,7 @@ const Dashboard = () => {
   const deleteMenuItem = async (id) => {
     let res
     try {
-      res = await fetch(`http://localhost:5000/api/menu/deleteMenuItem/${id}`, {
+      res = await fetch(`${API}/api/menu/deleteMenuItem/${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -41,7 +44,6 @@ const Dashboard = () => {
         },
       })
       if (res.ok) {
-        console.log("tjis ran");
         setMenu(prev => prev.filter(item => item._id !== id))
       }
     } catch (error) {
@@ -52,7 +54,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/menu`, {
+        const res = await fetch(`${API}/api/menu`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -105,7 +107,7 @@ const Dashboard = () => {
           <div className="bg-[#E5D9B6] p-8 rounded-xl border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col items-center justify-center">
              <h3 className="text-xl font-black text-[#2F3D2B] mb-6 uppercase tracking-wider text-center">Menu QR Code</h3>
              <div className="p-4 bg-gradient-to-br from-[#628141] to-[#40513B] rounded-xl border-[3px] border-[#2F3D2B] inline-block shadow-[4px_4px_0px_#2F3D2B]" >
-                 <QRCode value={`http://localhost:5173/menu/${decoded.id}`} size={180} fgColor="#E5D9B6" bgColor="transparent" />
+                 <QRCode value={`${APP_URL}/menu/${decoded.id}`} size={180} fgColor="#E5D9B6" bgColor="transparent" />
              </div>
              <p className="text-[#2F3D2B] font-bold text-sm mt-6 text-center tracking-wide">Customers scan this to view your menu</p>
           </div>

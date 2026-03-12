@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { API } from "../../config/api"
 
 const EditMenuItemForm = ({ item, close, updatedItem }) => {
 
@@ -14,7 +15,7 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
         let res
         try {
             const token = localStorage.getItem("token")
-            res = await fetch(`http://localhost:5000/api/menu/updateMenuItem/${item._id}`, {
+            res = await fetch(`${API}/api/menu/updateMenuItem/${item._id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

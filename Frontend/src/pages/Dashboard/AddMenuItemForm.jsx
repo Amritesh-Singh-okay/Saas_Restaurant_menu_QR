@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { API } from "../../config/api"
 
 const AddMenuItemForm = ({ addMenuItems }) => {
   const [name, setName] = useState("")
@@ -12,7 +13,7 @@ const AddMenuItemForm = ({ addMenuItems }) => {
     let res
     try {
       const token = localStorage.getItem("token")
-      res = await fetch('http://localhost:5000/api/menu/addMenuItem', {
+      res = await fetch(`${API}/api/menu/addMenuItem`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

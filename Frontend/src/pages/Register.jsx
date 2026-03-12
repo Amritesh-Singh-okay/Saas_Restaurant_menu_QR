@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from 'react-router-dom';
+import { API } from "../config/api"
 
 const Register = () => {
   const [name, setName] = useState("")
@@ -17,7 +18,7 @@ const Register = () => {
     }
     let res
     try {
-      res = await fetch('http://localhost:5000/api/auth/register', {
+      res = await fetch(`${API}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

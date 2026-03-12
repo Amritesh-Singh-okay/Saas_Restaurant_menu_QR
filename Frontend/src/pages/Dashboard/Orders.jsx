@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { io } from "socket.io-client"
 import { jwtDecode } from "jwt-decode"
 import { useNavigate } from "react-router-dom"
+import { API } from "../../config/api"
 
 const Orders = () => {
     const navigate = useNavigate()
@@ -22,7 +23,7 @@ const Orders = () => {
         let res
         setError("")
         try {
-            res = await fetch(`http://localhost:5000/api/orders/${restaurantId}`, {
+            res = await fetch(`${API}/api/orders/${restaurantId}`, {
                 method: 'GET',
             })
         } catch (error) {
@@ -38,7 +39,7 @@ const Orders = () => {
     }
     
     useEffect(() => {
-        const socket = io("http://localhost:5000")
+        const socket = io(`${API}`)
         socket.emit("join_restaurant", restaurantId)
         socket.on("new_order", () => {
             console.log("New order received")
@@ -58,7 +59,7 @@ const Orders = () => {
         let res
         setError("")
         try {
-            res = await fetch(`http://localhost:5000/api/orders/${orderID}`, {
+            res = await fetch(`${API}/api/orders/${orderID}`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
 import { useCart } from "../../context/CartContext.jsx"
 import { Link } from "react-router-dom"
+import { API } from "../../config/api"
 
 
 
@@ -35,7 +36,7 @@ const PublicMenu = () => {
       setLoading(true)
       let res
       try {
-        res = await fetch(`http://localhost:5000/api/menu/${restaurantId}`, {
+        res = await fetch(`${API}/api/menu/${restaurantId}`, {
           method: 'GET',
         })
         const data = await res.json()
@@ -52,12 +53,6 @@ const PublicMenu = () => {
     getMenu()
 
   }, [restaurantId])
-
-  useEffect(() => {
-    console.log(cart);
-
-  }, [cart])
-
 
 
   return (
