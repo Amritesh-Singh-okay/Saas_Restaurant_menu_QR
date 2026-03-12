@@ -86,11 +86,11 @@ const Cart = () => {
     if (cart.length === 0) {
         return (
             <div className="min-h-screen bg-[#40513B] flex flex-col items-center justify-center p-4">
-                <div className="bg-[#E5D9B6] rounded-xl p-10 max-w-md w-full text-center border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-24 w-24 text-[#2F3D2B]/50 mb-6 drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="bg-[#E5D9B6] rounded-xl p-6 sm:p-10 max-w-md w-full text-center border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 sm:h-24 sm:w-24 text-[#2F3D2B]/50 mb-6 drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
-                    <h2 className="text-3xl font-black text-[#2F3D2B] mb-2 uppercase tracking-wide">Your cart is empty</h2>
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#2F3D2B] mb-2 uppercase tracking-wide">Your cart is empty</h2>
                     <p className="text-[#2F3D2B]/80 font-bold mb-8">Looks like you haven't added anything yet.</p>
                     <button 
                         onClick={() => navigate(-1)}
@@ -108,9 +108,9 @@ const Cart = () => {
             <div className="max-w-3xl mx-auto">
                 
                 {/* Header */}
-                <div className="flex justify-between items-center mb-8 pb-4 border-b-[3px] border-[#2F3D2B]">
-                    <h1 className="text-4xl font-black text-[#E5D9B6] tracking-tight flex items-center gap-3 uppercase drop-shadow-[2px_2px_0px_#2F3D2B]">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-0 mb-8 pb-4 border-b-[3px] border-[#2F3D2B]">
+                    <h1 className="text-3xl sm:text-4xl font-black text-[#E5D9B6] tracking-tight flex items-center gap-3 uppercase drop-shadow-[2px_2px_0px_#2F3D2B]">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 sm:h-8 sm:w-8 text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
                         Your Order

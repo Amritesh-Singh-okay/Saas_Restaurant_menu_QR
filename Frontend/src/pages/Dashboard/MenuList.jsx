@@ -11,9 +11,9 @@ const MenuList = ({ menu, deleteMenuItem, setEditingItem }) => {
       </div>
 
       {menu.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-inner rounded-xl">
-          <p className="text-xl text-[#E5D9B6] font-black uppercase tracking-wider">Your menu is currently empty</p>
-          <p className="text-sm text-[#E5D9B6]/80 mt-2 font-medium">Add your first dish using the form on the right!</p>
+        <div className="flex flex-col items-center justify-center py-20 bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-inner rounded-xl px-4 text-center">
+          <p className="text-xl sm:text-2xl text-[#E5D9B6] font-black uppercase tracking-wider">Your menu is currently empty</p>
+          <p className="text-sm sm:text-base text-[#E5D9B6]/80 mt-2 font-medium">Add your first dish using the form on the right!</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">

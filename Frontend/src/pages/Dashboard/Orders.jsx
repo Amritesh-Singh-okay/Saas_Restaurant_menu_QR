@@ -103,16 +103,16 @@ const Orders = () => {
             <div className="w-full max-w-7xl">
                 
                 {/* Header */}
-                <div className="flex justify-between items-center mb-10 pb-6 border-b-[3px] border-[#2F3D2B]">
-                    <h1 className="text-4xl font-black text-[#E5D9B6] tracking-tight flex items-center gap-3 uppercase drop-shadow-[2px_2px_0px_#2F3D2B]">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-0 mb-10 pb-6 border-b-[3px] border-[#2F3D2B]">
+                    <h1 className="text-3xl sm:text-4xl font-black text-[#E5D9B6] tracking-tight flex items-center gap-3 uppercase drop-shadow-[2px_2px_0px_#2F3D2B]">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 sm:h-10 sm:w-10 text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                         </svg>
                         Orders
                     </h1>
                     <button 
                         onClick={() => navigate('/dashboard')}
-                        className="bg-[#E5D9B6] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide"
+                        className="bg-[#E5D9B6] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide text-sm sm:text-base"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -124,11 +124,11 @@ const Orders = () => {
                 {error && <p className="bg-red-500/10 border-2 border-red-500 text-red-600 p-3 rounded-xl text-center font-bold shadow-[4px_4px_0px_#ef4444] mb-8">{error}</p>}
 
                 {orders.length === 0 && !error ? (
-                    <div className="flex flex-col items-center justify-center py-32 bg-[#E5D9B6] border-[3px] border-[#2F3D2B] rounded-2xl shadow-[8px_8px_0px_#2F3D2B]">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 text-[#2F3D2B]/50 mb-6 drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div className="flex flex-col items-center justify-center py-20 sm:py-32 bg-[#E5D9B6] border-[3px] border-[#2F3D2B] rounded-2xl shadow-[8px_8px_0px_#2F3D2B] px-4 text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 sm:h-20 sm:w-20 text-[#2F3D2B]/50 mb-6 drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                         </svg>
-                        <p className="text-3xl text-[#2F3D2B] font-black uppercase tracking-wider">No active orders</p>
+                        <p className="text-2xl sm:text-3xl text-[#2F3D2B] font-black uppercase tracking-wider">No active orders</p>
                         <p className="text-[#2F3D2B]/80 font-bold mt-2">New orders will appear here automatically.</p>
                     </div>
                 ) : (
@@ -137,7 +137,7 @@ const Orders = () => {
                             <div key={order._id} className="bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] rounded-xl p-6 shadow-[6px_6px_0px_#2F3D2B] flex flex-col justify-between hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[8px_8px_0px_#2F3D2B] transition-all">
                                 
                                 <div className="mb-6">
-                                    <div className="flex justify-between items-start mb-4 gap-4">
+                                    <div className="flex flex-col sm:flex-row justify-between items-start mb-4 gap-4">
                                         <div>
                                             <span className={`text-[10px] font-black px-2.5 py-1 rounded border-[2px] border-[#2F3D2B] shadow-[2px_2px_0px_#2F3D2B] uppercase tracking-widest ${getStatusColor(order.status)}`}>  
                                                 {order.status}
