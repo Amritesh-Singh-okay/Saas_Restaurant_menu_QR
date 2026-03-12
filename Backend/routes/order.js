@@ -77,7 +77,10 @@ router.get("/orders/:restaurantId", async (req, res) => {
     const { restaurantId } = req.params;
 
     const orders = await Order
-      .find({ restaurantId })
+      .find({ 
+        restaurantId,
+        status: { $ne: "completed" }
+      })
       .sort({ createdAt: -1 });
 
     res.status(200).json(orders);
