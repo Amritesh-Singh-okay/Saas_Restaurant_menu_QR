@@ -7,11 +7,14 @@ import PublicMenu from "./pages/public/PublicMenu"
 import Order from "./pages/Dashboard/Orders"
 import Cart from "./pages/public/Cart"
 
+import { Analytics } from "@vercel/analytics/react"
+
 
 function App() {
 
   
   return (
+    <>
     <Routes>
       <Route path="/" element={<Login />} />
       <Route path="/login" element={<Login />} />
@@ -29,6 +32,8 @@ function App() {
       <Route path="/menu/:restaurantId" element={<PublicMenu/>} />
       <Route path="/cart" element={<Cart />} />
     </Routes>
+    <Analytics />
+    </>
   )
 }
 
