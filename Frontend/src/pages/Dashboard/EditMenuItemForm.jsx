@@ -34,75 +34,69 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex">
+        <div className="fixed inset-0 z-50 flex font-sans tracking-wide">
 
             <div
-                className="absolute inset-0 bg-black/60"
+                className="absolute inset-0 bg-[#2F3D2B]/80 backdrop-blur-sm"
                 onClick={() => close(null)}
             />
 
-            <div className="relative ml-auto w-full max-w-md h-full bg-[#628141] shadow-xl border-l border-[#E5D9B6]/10 p-8 overflow-y-auto">
+            <div className="relative ml-auto w-full max-w-md h-full bg-[#E5D9B6] shadow-[-8px_0px_0px_#2F3D2B] border-l-[3px] border-[#2F3D2B] p-8 overflow-y-auto flex flex-col">
 
-                <h2 className="text-2xl text-[#E5D9B6] font-bold mb-6">Edit Menu Item</h2>
+                <div className="border-b-[3px] border-[#2F3D2B] pb-4 mb-6 flex justify-between items-center">
+                   <h2 className="text-2xl text-[#2F3D2B] font-black uppercase tracking-wider">Edit Item</h2>
+                   <button onClick={() => close(null)} className="w-8 h-8 flex items-center justify-center bg-[#E5D9B6] border-[3px] border-[#2F3D2B] text-[#2F3D2B] font-black shadow-[2px_2px_0px_#2F3D2B] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_#2F3D2B] transition-all rounded">
+                       X
+                   </button>
+                </div>
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-6 flex-1">
 
                     {error && (
-                        <p className="text-[#E67E22] text-sm">{error}</p>
+                        <p className="bg-red-500/10 border-2 border-red-500 text-red-600 p-2 rounded-lg text-sm text-center font-bold shadow-[2px_2px_0px_#ef4444]">{error}</p>
                     )}
 
-                    <div>
-                        <label className="text-sm text-[#E5D9B6]">Name</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label className="text-sm font-black text-[#2F3D2B] uppercase tracking-wider">Name</label>
                         <input
-                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+                            className="w-full bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#E5D9B6] rounded-lg px-4 py-3 font-medium focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#2F3D2B] transition-all"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                         />
                     </div>
 
-                    <div>
-                        <label className="text-sm text-[#E5D9B6]">Price</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label className="text-sm font-black text-[#2F3D2B] uppercase tracking-wider">Price</label>
                         <input
                             type="number"
-                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+                            className="w-full bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#E5D9B6] rounded-lg px-4 py-3 font-medium focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#2F3D2B] transition-all"
                             value={price}
                             onChange={(e) => setPrice(e.target.value)}
                         />
                     </div>
 
-                    <div>
-                        <label className="text-sm text-[#E5D9B6]">Category</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label className="text-sm font-black text-[#2F3D2B] uppercase tracking-wider">Category</label>
                         <input
-                            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 text-[#E5D9B6] rounded-lg px-3 py-2 mt-1 focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+                            className="w-full bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#E5D9B6] rounded-lg px-4 py-3 font-medium focus:outline-none focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#2F3D2B] transition-all"
                             value={category}
                             onChange={(e) => setCategory(e.target.value)}
                         />
                     </div>
 
-                    <div className="flex items-center gap-2 mt-2">
-                        <input
-                            type="checkbox"
-                            checked={isAvailable}
-                            onChange={(e) => setIsAvailable(e.target.checked)}
-                            className="w-4 h-4 cursor-pointer accent-[#E67E22]"
-                        />
-                        <span className="text-sm text-[#E5D9B6]">Available</span>
+                    <div className="flex items-center gap-3 mt-2 bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] p-4 rounded-xl cursor-pointer" onClick={() => setIsAvailable(!isAvailable)}>
+                        <div className={`w-6 h-6 border-[3px] border-[#2F3D2B] rounded bg-[#E5D9B6] flex items-center justify-center`}>
+                           {isAvailable && <div className="w-3 h-3 bg-[#2F3D2B]"></div>}
+                        </div>
+                        <span className="text-sm font-black text-[#E5D9B6] uppercase tracking-wider select-none">Available in Menu</span>
                     </div>
 
-                    <div className="flex gap-3 mt-6">
+                    <div className="flex gap-4 mt-auto pt-6">
                         <button
                             type="submit"
-                            className="flex-1 bg-[#E67E22] text-[#40513B] font-bold px-4 py-2 rounded-lg hover:bg-orange-500 focus:outline-none transition-colors"
+                            className="flex-1 bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black text-lg px-4 py-3 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wide"
                         >
-                            Save
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => close(null)}
-                            className="flex-1 bg-[#40513B] text-[#E5D9B6] border border-[#E5D9B6]/30 font-bold px-4 py-2 rounded-lg hover:bg-opacity-80 transition-colors"
-                        >
-                            Cancel
+                            Save Updates
                         </button>
                     </div>
 

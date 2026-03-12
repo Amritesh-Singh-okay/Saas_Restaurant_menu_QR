@@ -54,36 +54,36 @@ const Login = () => {
 
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#40513B]">
-      <form onSubmit={handleSubmit} className="bg-[#628141] p-8 rounded-lg shadow-lg w-full max-w-sm flex flex-col gap-4 border border-[#E5D9B6]/10">
-        <h2 className="text-2xl font-bold text-[#E5D9B6] text-center mb-2">Login</h2>
-        {error && <p className="text-red-300 text-sm text-center font-medium">{error}</p>}
+    <div className="flex justify-center items-center min-h-screen bg-[#40513B] p-4 font-sans">
+      <form onSubmit={handleSubmit} className="bg-[#E5D9B6] p-8 rounded-xl w-full max-w-sm flex flex-col gap-5 border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B]">
+        <h2 className="text-3xl font-black text-[#2F3D2B] text-center mb-2 tracking-tight">Login</h2>
+        {error && <p className="bg-red-500/10 border-2 border-red-500 text-red-600 p-2 rounded-lg text-sm text-center font-bold shadow-[2px_2px_0px_#ef4444]">{error}</p>}
         
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="text-sm font-semibold text-[#E5D9B6]">email</label>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="email" className="text-sm font-black text-[#2F3D2B] uppercase tracking-wider">email</label>
           <input
             type="email"
             id='email'
             value={email}
             onChange={handleEmail}
             required
-            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 rounded-md px-3 py-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+            className="w-full bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] rounded-lg px-4 py-3 text-[#E5D9B6] font-medium placeholder-[#E5D9B6]/60 focus:outline-none focus:translate-y-[2px] focus:translate-x-[2px] focus:shadow-[2px_2px_0px_#2F3D2B] transition-all"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="text-sm font-semibold text-[#E5D9B6]">password</label>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="password" className="text-sm font-black text-[#2F3D2B] uppercase tracking-wider">password</label>
           <input
             type="password"
             id='password'
             value={password}
             onChange={handlePassword}
             required
-            className="w-full bg-[#40513B] border border-[#E5D9B6]/30 rounded-md px-3 py-2 text-[#E5D9B6] focus:outline-none focus:border-[#E67E22] focus:ring-1 focus:ring-[#E67E22]"
+            className="w-full bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] rounded-lg px-4 py-3 text-[#E5D9B6] font-medium placeholder-[#E5D9B6]/60 focus:outline-none focus:translate-y-[2px] focus:translate-x-[2px] focus:shadow-[2px_2px_0px_#2F3D2B] transition-all"
           />
         </div>
 
-        <button type="submit" className="mt-4 w-full bg-[#E67E22] hover:opacity-90 text-[#40513B] font-bold py-2 px-4 rounded-md transition-opacity">
+        <button type="submit" className="mt-4 w-full bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black text-lg py-3 px-4 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wide">
           login
         </button>
       </form>

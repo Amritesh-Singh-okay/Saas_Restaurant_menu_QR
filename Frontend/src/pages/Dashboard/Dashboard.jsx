@@ -73,27 +73,41 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#40513B] py-10 px-4 flex flex-col items-center">
-      <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-stretch">
+      <div className="w-full max-w-7xl flex flex-col sm:flex-row gap-4 justify-between items-center mb-8 pb-6 border-b-[3px] border-[#2F3D2B]">
+        <h1 className="text-4xl font-black text-[#E5D9B6] tracking-tight drop-shadow-[2px_2px_0px_#2F3D2B] uppercase">Dashboard</h1>
+        <button 
+          onClick={() => navigate('/dashboard/order')}
+          className="bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+            <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
+          </svg>
+          View Orders
+        </button>
+      </div>
+
+      <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-start">
         
         {/* Left Side: Explore Menu */}
-        <div className="w-full lg:w-2/3 bg-[#628141] rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col">
+        <div className="w-full lg:w-2/3 bg-[#E5D9B6] rounded-xl border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col overflow-hidden">
           <MenuList menu={menu} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
         </div>
         
         {/* Right Side: Add Item and QR Code */}
-        <div className="w-full lg:w-1/3 flex flex-col gap-8 flex-1">
+        <div className="w-full lg:w-1/3 flex flex-col gap-8">
           {/* Add Item Box */}
-          <div className="flex-1 bg-[#628141] rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col">
+          <div className="bg-[#E5D9B6] rounded-xl border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col justify-center overflow-hidden">
              <AddMenuItemForm addMenuItems={addMenuItems} />
           </div>
           
           {/* QR Code Box */}
-          <div className="flex-1 bg-[#628141] p-6 rounded-xl shadow-lg border border-[#E5D9B6]/10 flex flex-col items-center justify-center">
-             <h3 className="text-xl font-bold text-[#E5D9B6] mb-4">Menu QR Code</h3>
-             <div className="p-4 bg-[#E5D9B6] rounded-xl inline-block" >
-                 <QRCode value={`http://localhost:5173/menu/${decoded.id}`} size={180} fgColor="#40513B" bgColor="#E5D9B6" />
+          <div className="bg-[#E5D9B6] p-8 rounded-xl border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col items-center justify-center">
+             <h3 className="text-xl font-black text-[#2F3D2B] mb-6 uppercase tracking-wider text-center">Menu QR Code</h3>
+             <div className="p-4 bg-gradient-to-br from-[#628141] to-[#40513B] rounded-xl border-[3px] border-[#2F3D2B] inline-block shadow-[4px_4px_0px_#2F3D2B]" >
+                 <QRCode value={`http://localhost:5173/menu/${decoded.id}`} size={180} fgColor="#E5D9B6" bgColor="transparent" />
              </div>
-             <p className="text-[#E5D9B6]/70 text-sm mt-4 text-center">Customers can scan this to view your menu</p>
+             <p className="text-[#2F3D2B] font-bold text-sm mt-6 text-center tracking-wide">Customers scan this to view your menu</p>
           </div>
         </div>
 
