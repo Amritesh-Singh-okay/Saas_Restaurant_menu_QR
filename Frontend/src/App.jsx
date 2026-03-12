@@ -5,7 +5,7 @@ import Dashboard from "./pages/Dashboard/Dashboard"
 import ProtectedRoute from "./components/ProtectedRoute"
 import PublicMenu from "./pages/public/PublicMenu"
 import Order from "./pages/Dashboard/Orders"
-import Cart from "./pages/public/cart"
+import Cart from "./pages/public/Cart"
 
 
 function App() {
