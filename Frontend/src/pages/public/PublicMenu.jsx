@@ -131,7 +131,7 @@ const PublicMenu = () => {
                       </span>
                       <h3 className="text-2xl font-black text-[#E5D9B6] mt-4 capitalize tracking-wide drop-shadow-[1px_1px_0px_#2F3D2B]">{item.name}</h3>
                     </div>
-                    <span className="text-2xl font-black text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]">${item.price}</span>
+                    <span className="text-2xl font-black text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]">₹{item.price}</span>
                   </div>
                 </div>
 

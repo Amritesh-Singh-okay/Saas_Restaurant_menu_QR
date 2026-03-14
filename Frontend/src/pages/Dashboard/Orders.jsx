@@ -163,7 +163,7 @@ const Orders = () => {
                                                         <span className="font-black text-[#E67E22] text-sm bg-[#E67E22]/20 border border-[#E67E22]/50 px-2 py-0.5 rounded">{item.quantity}x</span>
                                                         <span className="font-bold">{item.name}</span>
                                                     </div>
-                                                    <span className="font-black">${(item.price * item.quantity).toFixed(2)}</span>
+                                                    <span className="font-black">₹{(item.price * item.quantity).toFixed(2)}</span>
                                                 </li>
                                             ))}
                                         </ul>
@@ -173,7 +173,7 @@ const Orders = () => {
                                 <div className="mt-auto pt-5 border-t-[3px] border-[#2F3D2B]/20">
                                     <div className="flex justify-between items-center mb-6">
                                         <span className="text-[#E5D9B6]/80 font-black uppercase tracking-wider">Total Price:</span>
-                                        <span className="text-2xl font-black text-[#E5D9B6] drop-shadow-[1px_1px_0px_#2F3D2B]">${order.totalPrice.toFixed(2)}</span>
+                                        <span className="text-2xl font-black text-[#E5D9B6] drop-shadow-[1px_1px_0px_#2F3D2B]">₹{order.totalPrice.toFixed(2)}</span>
                                     </div>
                                     
                                     <div className="flex flex-col gap-3">

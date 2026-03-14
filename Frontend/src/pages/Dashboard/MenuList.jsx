@@ -33,7 +33,7 @@ const MenuList = ({ menu, deleteMenuItem, setEditingItem }) => {
                     </h3>
                   </div>
                   <div className="text-2xl font-black text-[#E67E22] drop-shadow-[1px_1px_0px_#2F3D2B]">
-                    ${item.price}
+                    ₹{item.price}
                   </div>
                 </div>
 

@@ -139,12 +139,12 @@ const Cart = () => {
                                 <div key={item.menuId} className="flex items-center justify-between pb-6 border-b-[3px] border-[#2F3D2B]/20 last:border-0 last:pb-0">
                                     <div className="flex-1">
                                         <h3 className="text-2xl font-black text-[#2F3D2B] mb-1 capitalize">{item.name}</h3>
-                                        <p className="text-[#2F3D2B]/80 font-bold">${item.price.toFixed(2)} each</p>
+                                        <p className="text-[#2F3D2B]/80 font-bold">₹{item.price.toFixed(2)} each</p>
                                     </div>
                                     
                                     <div className="flex flex-col items-end gap-3">
                                         <div className="text-xl font-black text-[#E67E22] drop-shadow-[1px_1px_0px_#2F3D2B]">
-                                            ${(item.quantity * item.price).toFixed(2)}
+                                            ₹{(item.quantity * item.price).toFixed(2)}
                                         </div>
                                         <div className="flex items-center bg-gradient-to-br from-[#628141] to-[#40513B] rounded-lg border-[3px] border-[#2F3D2B] shadow-[2px_2px_0px_#2F3D2B] overflow-hidden">
                                             <button 
@@ -178,7 +178,7 @@ const Cart = () => {
                     <div className="bg-gradient-to-br from-[#628141] to-[#40513B] p-6 sm:p-8 border-t-[3px] border-[#2F3D2B] shadow-inner">
                         <div className="flex justify-between items-center mb-8 border-b-[2px] border-[#2F3D2B] pb-4">
                             <span className="text-[#E5D9B6] text-xl font-black uppercase tracking-wider">Total Amount</span>
-                            <span className="text-4xl font-black text-[#E5D9B6] leading-none drop-shadow-[2px_2px_0px_#2F3D2B]">${total.toFixed(2)}</span>
+                            <span className="text-4xl font-black text-[#E5D9B6] leading-none drop-shadow-[2px_2px_0px_#2F3D2B]">₹{total.toFixed(2)}</span>
                         </div>
 
                         <div className="space-y-6">
