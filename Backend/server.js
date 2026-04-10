@@ -20,7 +20,7 @@ app.use(cors({
 }))
 
 // Explicit preflight handler — guarantees CORS headers even if later middleware crashes
-app.options('*', cors({ origin: true, credentials: true }))
+app.options('{*path}', cors({ origin: true, credentials: true }))
 
 app.use(express.json())
 
