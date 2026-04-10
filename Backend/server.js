@@ -19,6 +19,9 @@ app.use(cors({
   credentials: true
 }))
 
+// Explicit preflight handler — guarantees CORS headers even if later middleware crashes
+app.options('*', cors({ origin: true, credentials: true }))
+
 app.use(express.json())
 
 const server = http.createServer(app)
@@ -57,15 +60,27 @@ app.get('/', (req, res) => {
   console.log("server rannnnnn");
 })
 
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" })
+})
+
+// Global error handler — ensures CORS headers are always sent on errors
+app.use((err, req, res, next) => {
+  console.error("[Global Error Handler]", err.message);
+  res.status(err.status || 500).json({ message: err.message || "Internal server error" });
+});
+
 mongoose.connect(process.env.MONGO_URI)
   .then(() => (console.log("Mongo atlas is connected")))
   .catch((err) => (console.error("MongoDB connection error ❌", err)))
 
-
-
-app.get("/health", (req, res) => {
-  res.json({ status: "ok" })
-})
+// Prevent process crash on unhandled errors
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
+});
 server.listen(port, () => {
   console.log(`🚀 Server running on port ${port}`);
 });

@@ -68,6 +68,7 @@ router.post("/orders", async (req, res) => {
     });
 
   } catch (error) {
+    console.error("[POST /api/orders]", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -86,6 +87,7 @@ router.get("/orders/:restaurantId", async (req, res) => {
     res.status(200).json(orders);
 
   } catch (error) {
+    console.error("[GET /api/orders]", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -103,10 +105,9 @@ router.patch("/orders/:id", async (req, res) => {
     res.json(order);
 
   } catch (error) {
+    console.error("[PATCH /api/orders]", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
-
-
 
 export default router;
