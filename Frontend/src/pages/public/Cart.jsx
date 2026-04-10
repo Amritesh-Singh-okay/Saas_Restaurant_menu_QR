@@ -10,6 +10,7 @@ const Cart = () => {
     const [name, setName] = useState("")
     const [orderNumber, setOrderNumber] = useState(null)
     const [error, setError] = useState("")
+    const [loading, setLoading] = useState(false)
 
     const total = cart.reduce((sum, item) => {
         return sum + item.price * item.quantity
@@ -19,6 +20,11 @@ const Cart = () => {
         if (cart.length === 0) {
             return setError("Cart is empty")
         }
+        if (loading) {
+            return
+        }
+        setLoading(true)
+        setError("")
 
         const customerName = name?.trim() || "Guest"
 
@@ -56,6 +62,8 @@ const Cart = () => {
 
         } catch (err) {
             setError("Server error")
+        } finally {
+            setLoading(false)
         }
     }
 
@@ -66,17 +74,17 @@ const Cart = () => {
                 <div className="bg-[#E5D9B6] border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] rounded-xl p-10 max-w-md w-full text-center">
                     <div className="w-20 h-20 bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] rounded-full flex items-center justify-center mx-auto mb-8">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-[#E5D9B6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
                     <h2 className="text-4xl font-black text-[#2F3D2B] mb-2 uppercase tracking-tight">Order Placed!</h2>
                     <p className="text-[#2F3D2B]/80 font-bold mb-8">Your order has been sent to the kitchen.</p>
-                    
+
                     <div className="bg-gradient-to-br from-[#628141] to-[#40513B] py-6 px-4 rounded-xl border-[3px] border-[#2F3D2B] shadow-inner mb-8">
                         <p className="text-sm font-black text-[#E5D9B6] uppercase tracking-widest mb-2 border-b-[2px] border-[#2F3D2B] pb-2">Order Number</p>
                         <h1 className="text-5xl font-black text-[#E67E22] drop-shadow-[2px_2px_0px_#2F3D2B]">#{orderNumber}</h1>
                     </div>
-                    
+
                     <p className="text-[#2F3D2B] font-black uppercase tracking-wide">Please wait for your number to be called.</p>
                 </div>
             </div>
@@ -92,7 +100,7 @@ const Cart = () => {
                     </svg>
                     <h2 className="text-2xl sm:text-3xl font-black text-[#2F3D2B] mb-2 uppercase tracking-wide">Your cart is empty</h2>
                     <p className="text-[#2F3D2B]/80 font-bold mb-8">Looks like you haven't added anything yet.</p>
-                    <button 
+                    <button
                         onClick={() => navigate(-1)}
                         className="w-full bg-[#E67E22] text-[#2F3D2B] font-black py-3 px-8 rounded-xl border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wider"
                     >
@@ -106,7 +114,7 @@ const Cart = () => {
     return (
         <div className="min-h-screen bg-[#40513B] py-10 px-4 font-sans tracking-wide">
             <div className="max-w-3xl mx-auto">
-                
+
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-0 mb-8 pb-4 border-b-[3px] border-[#2F3D2B]">
                     <h1 className="text-3xl sm:text-4xl font-black text-[#E5D9B6] tracking-tight flex items-center gap-3 uppercase drop-shadow-[2px_2px_0px_#2F3D2B]">
@@ -115,7 +123,7 @@ const Cart = () => {
                         </svg>
                         Your Order
                     </h1>
-                    <button 
+                    <button
                         onClick={() => navigate(-1)}
                         className="text-[#E5D9B6] hover:text-[#E67E22] font-black uppercase tracking-wider transition-colors flex items-center gap-1 drop-shadow-[1px_1px_0px_#2F3D2B]"
                     >
@@ -141,13 +149,13 @@ const Cart = () => {
                                         <h3 className="text-2xl font-black text-[#2F3D2B] mb-1 capitalize">{item.name}</h3>
                                         <p className="text-[#2F3D2B]/80 font-bold">₹{item.price.toFixed(2)} each</p>
                                     </div>
-                                    
+
                                     <div className="flex flex-col items-end gap-3">
                                         <div className="text-xl font-black text-[#E67E22] drop-shadow-[1px_1px_0px_#2F3D2B]">
                                             ₹{(item.quantity * item.price).toFixed(2)}
                                         </div>
                                         <div className="flex items-center bg-gradient-to-br from-[#628141] to-[#40513B] rounded-lg border-[3px] border-[#2F3D2B] shadow-[2px_2px_0px_#2F3D2B] overflow-hidden">
-                                            <button 
+                                            <button
                                                 onClick={() => decrease(item.menuId)}
                                                 className="w-10 h-10 flex items-center justify-center text-[#E5D9B6] hover:bg-[#E67E22] hover:text-[#2F3D2B] transition-colors border-r-[3px] border-[#2F3D2B]"
                                             >
@@ -155,12 +163,12 @@ const Cart = () => {
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" />
                                                 </svg>
                                             </button>
-                                            
+
                                             <span className="w-10 text-center text-[#E5D9B6] font-black text-lg select-none">
                                                 {item.quantity}
                                             </span>
-                                            
-                                            <button 
+
+                                            <button
                                                 onClick={() => AddToCart(item.menuId)}
                                                 className="w-10 h-10 flex items-center justify-center text-[#E5D9B6] hover:bg-[#E67E22] hover:text-[#2F3D2B] transition-colors border-l-[3px] border-[#2F3D2B]"
                                             >
@@ -174,7 +182,7 @@ const Cart = () => {
                             ))}
                         </div>
                     </div>
-                    
+
                     <div className="bg-gradient-to-br from-[#628141] to-[#40513B] p-6 sm:p-8 border-t-[3px] border-[#2F3D2B] shadow-inner">
                         <div className="flex justify-between items-center mb-8 border-b-[2px] border-[#2F3D2B] pb-4">
                             <span className="text-[#E5D9B6] text-xl font-black uppercase tracking-wider">Total Amount</span>
@@ -193,14 +201,19 @@ const Cart = () => {
                                 />
                             </div>
 
-                            <button 
+                            <button
                                 onClick={handleOrder}
-                                className="w-full bg-[#E67E22] text-[#2F3D2B] font-black text-xl py-4 px-6 rounded-xl border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex justify-center items-center gap-2 uppercase tracking-widest mt-4"
+                                disabled={loading}
+                                className="w-full bg-[#E67E22] text-[#2F3D2B] font-black text-xl py-4 px-6 rounded-xl border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex justify-center items-center gap-2 uppercase tracking-widest mt-4 disabled:opacity-60 disabled:cursor-not-allowed"
                             >
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                                Place Order
+                                {loading ? "Placing Order..." : (
+                                    <>
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        Place Order
+                                    </>
+                                )}
                             </button>
                         </div>
                     </div>
