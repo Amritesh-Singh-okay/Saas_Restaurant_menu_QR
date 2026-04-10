@@ -22,6 +22,10 @@ app.use(cors({
 app.use(express.json())
 
 const server = http.createServer(app)
+
+server.keepAliveTimeout = 65000
+server.headersTimeout = 66000
+
 const io = new Server(server, {
   cors: {
     origin: true,
@@ -31,11 +35,11 @@ const io = new Server(server, {
 app.set("socketio", io);
 io.on("connection", (socket) => {
   console.log("Client connected:", socket.id)
-  socket.on("join_restaurant",(restaurantId)=>{
+  socket.on("join_restaurant", (restaurantId) => {
     const room = "restaurant_" + restaurantId;
     socket.join(room);
     console.log(`Socket ${socket.id} joined ${room}`);
-  } )
+  })
 
   socket.on("disconnect", () => {
     console.log("Client disconnected:", socket.id);
@@ -44,9 +48,9 @@ io.on("connection", (socket) => {
 
 
 
-app.use("/api/auth",authroute)
-app.use("/api/menu",MenuItemroute)
-app.use("/api",orderroute)
+app.use("/api/auth", authroute)
+app.use("/api/menu", MenuItemroute)
+app.use("/api", orderroute)
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World!' })
@@ -54,15 +58,15 @@ app.get('/', (req, res) => {
 })
 
 mongoose.connect(process.env.MONGO_URI)
-    .then(()=>(console.log("Mongo atlas is connected")))
-    .catch((err) => (console.error("MongoDB connection error ❌", err)))
+  .then(() => (console.log("Mongo atlas is connected")))
+  .catch((err) => (console.error("MongoDB connection error ❌", err)))
 
 
 
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" })
+})
 server.listen(port, () => {
   console.log(`🚀 Server running on port ${port}`);
 });
 
-app.get("/health",(req,res)=>{
-  res.json({status:"ok"})
-})
