@@ -23,8 +23,8 @@ app.use(express.json())
 
 const server = http.createServer(app)
 
-server.keepAliveTimeout = 65000
-server.headersTimeout = 66000
+server.keepAliveTimeout = 120000;
+server.headersTimeout = 121000;
 
 const io = new Server(server, {
   cors: {
