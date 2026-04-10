@@ -97,7 +97,7 @@ router.patch("/orders/:id", async (req, res) => {
     const order = await Order.findByIdAndUpdate(
       req.params.id,
       { status },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     res.json(order);
