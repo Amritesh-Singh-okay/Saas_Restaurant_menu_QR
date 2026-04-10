@@ -19,9 +19,6 @@ app.use(cors({
   credentials: true
 }))
 
-// Explicit preflight handler — guarantees CORS headers even if later middleware crashes
-app.options('{*path}', cors({ origin: true, credentials: true }))
-
 app.use(express.json())
 
 const server = http.createServer(app)
@@ -81,7 +78,7 @@ process.on('uncaughtException', (err) => {
 process.on('unhandledRejection', (reason) => {
   console.error('Unhandled Rejection:', reason);
 });
-server.listen(port, () => {
+server.listen(port, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${port}`);
 });
 
