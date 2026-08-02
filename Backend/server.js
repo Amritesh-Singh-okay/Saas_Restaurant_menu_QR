@@ -54,7 +54,6 @@ app.use("/api", orderroute)
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World!' })
-  console.log("server rannnnnn");
 })
 
 app.get("/health", (req, res) => {
