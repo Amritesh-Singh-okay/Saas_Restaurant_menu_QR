@@ -14,12 +14,26 @@ import orderRoutes from './routes/order.js'
 const app = express()
 const port = process.env.PORT || 5000
 
-app.use(cors({
-  origin: true,
-  credentials: true
-}))
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  "https://restaurant-qr-menu-chi.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3000"
+].filter(Boolean);
 
-app.use(express.json())
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || !process.env.FRONTEND_URL) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS policy violation: Origin not allowed"));
+    }
+  },
+  credentials: true
+};
+
+app.use(cors(corsOptions));
+app.use(express.json());
 
 const server = http.createServer(app)
 
@@ -27,10 +41,7 @@ server.keepAliveTimeout = 120000;
 server.headersTimeout = 121000;
 
 const io = new Server(server, {
-  cors: {
-    origin: true,
-    credentials: true
-  }
+  cors: corsOptions
 })
 app.set("socketio", io);
 io.on("connection", (socket) => {
