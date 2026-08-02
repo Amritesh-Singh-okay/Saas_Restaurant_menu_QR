@@ -23,8 +23,8 @@ const Dashboard = () => {
   }
 
   function updateMenuItem(updatedItem) {
-    setMenu(perv =>
-      perv.map(item => (
+    setMenu(prev =>
+      prev.map(item => (
         item._id === updatedItem._id ? updatedItem : item
       ))
     )
