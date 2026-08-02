@@ -7,9 +7,9 @@ import dotenv from "dotenv"
 
 dotenv.config();
 
-import authroute from './routes/auth.js'
-import MenuItemroute from './routes/menu.js'
-import orderroute from './routes/order.js'
+import authRoutes from './routes/auth.js'
+import menuRoutes from './routes/menu.js'
+import orderRoutes from './routes/order.js'
 
 const app = express()
 const port = process.env.PORT || 5000
@@ -48,9 +48,9 @@ io.on("connection", (socket) => {
 
 
 
-app.use("/api/auth", authroute)
-app.use("/api/menu", MenuItemroute)
-app.use("/api", orderroute)
+app.use("/api/auth", authRoutes)
+app.use("/api/menu", menuRoutes)
+app.use("/api", orderRoutes)
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World!' })
