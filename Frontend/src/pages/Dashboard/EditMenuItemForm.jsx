@@ -19,9 +19,9 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
                 method: 'PUT',
                 body: JSON.stringify({ name, price, category, isAvailable }),
             });
+            toast.success("Menu item updated!")
             updatedItem(data.item)
             close(null)
-            toast.success("Menu item updated!")
         } catch (err) {
             setError(err.message || "Request failed")
             toast.error(err.message || "Failed to update item")
