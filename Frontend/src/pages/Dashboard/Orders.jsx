@@ -9,7 +9,7 @@ const Orders = () => {
     const navigate = useNavigate()
     const [orders, setOrders] = useState([])
     const [error, setError] = useState("");
-    const { user } = useAuth()
+    const { user, logout } = useAuth()
     const restaurantId = user?.id || null
 
     async function getOrders() {
@@ -87,15 +87,26 @@ const Orders = () => {
                         </svg>
                         Orders
                     </h1>
-                    <button 
-                        onClick={() => navigate('/dashboard')}
-                        className="bg-[#E5D9B6] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide text-sm sm:text-base"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        Dashboard
-                    </button>
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <button 
+                            onClick={() => navigate('/dashboard')}
+                            className="flex-1 sm:flex-none bg-[#E5D9B6] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[6px_6px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-sm sm:text-base"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                            Dashboard
+                        </button>
+                        <button 
+                            onClick={logout}
+                            className="flex-1 sm:flex-none bg-[#e74c3c] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-white font-black py-2.5 px-6 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-sm sm:text-base"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
                 </div>
 
                 {error && <p className="bg-red-500/10 border-2 border-red-500 text-red-600 p-3 rounded-xl text-center font-bold shadow-[4px_4px_0px_#ef4444] mb-8">{error}</p>}

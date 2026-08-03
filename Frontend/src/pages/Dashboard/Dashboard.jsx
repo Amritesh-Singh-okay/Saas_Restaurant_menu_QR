@@ -56,16 +56,27 @@ const Dashboard = () => {
     <div className="min-h-screen bg-[#40513B] py-10 px-4 flex flex-col items-center">
       <div className="w-full max-w-7xl flex flex-col sm:flex-row gap-4 sm:gap-6 justify-between items-center mb-8 pb-6 border-b-[3px] border-[#2F3D2B]">
         <h1 className="text-4xl sm:text-5xl font-black text-[#E5D9B6] tracking-tight drop-shadow-[2px_2px_0px_#2F3D2B] uppercase text-center sm:text-left">Dashboard</h1>
-        <button 
-          onClick={() => navigate('/dashboard/order')}
-          className="bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide w-full sm:w-auto justify-center sm:justify-start"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" viewBox="0 0 20 20" fill="currentColor">
-            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
-            <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
-          </svg>
-          View Orders
-        </button>
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <button 
+            onClick={() => navigate('/dashboard/order')}
+            className="flex-1 sm:flex-none bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black py-2.5 px-6 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide justify-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+              <path fillRule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clipRule="evenodd" />
+            </svg>
+            View Orders
+          </button>
+          <button 
+            onClick={logout}
+            className="flex-1 sm:flex-none bg-[#e74c3c] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-white font-black py-2.5 px-6 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all flex items-center gap-2 uppercase tracking-wide justify-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Logout
+          </button>
+        </div>
       </div>
 
       <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-8 items-start">
