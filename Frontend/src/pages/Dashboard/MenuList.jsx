@@ -1,7 +1,8 @@
 
 import { useState } from "react";
+import { MenuItemSkeleton } from "../../components/Skeleton";
 
-const MenuList = ({ menu, deleteMenuItem, setEditingItem }) => {
+const MenuList = ({ menu, loading, deleteMenuItem, setEditingItem }) => {
   const [itemToDelete, setItemToDelete] = useState(null);
 
   const confirmDelete = () => {
@@ -17,10 +18,17 @@ const MenuList = ({ menu, deleteMenuItem, setEditingItem }) => {
         <h2 className="text-3xl font-black text-[#2F3D2B] tracking-tight uppercase">
           Explore Menu
         </h2>
-        <span className="text-[#E5D9B6] bg-[#2F3D2B] px-3 py-1 font-black text-sm rounded-md shadow-[2px_2px_0px_#628141]">{menu.length} Items</span>
+        <span className="text-[#E5D9B6] bg-[#2F3D2B] px-3 py-1 font-black text-sm rounded-md shadow-[2px_2px_0px_#628141]">{loading ? "..." : menu.length} Items</span>
       </div>
 
-      {menu.length === 0 ? (
+      {loading ? (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <MenuItemSkeleton />
+          <MenuItemSkeleton />
+          <MenuItemSkeleton />
+          <MenuItemSkeleton />
+        </div>
+      ) : menu.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 bg-gradient-to-br from-[#628141] to-[#40513B] border-[3px] border-[#2F3D2B] shadow-inner rounded-xl px-4 text-center">
           <p className="text-xl sm:text-2xl text-[#E5D9B6] font-black uppercase tracking-wider">Your menu is currently empty</p>
           <p className="text-sm sm:text-base text-[#E5D9B6]/80 mt-2 font-medium">Add your first dish using the form on the right!</p>

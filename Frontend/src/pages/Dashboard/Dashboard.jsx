@@ -13,6 +13,7 @@ const APP_URL = import.meta.env.VITE_APP_URL
 const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
+  const [loading, setLoading] = useState(true)
   const [editingItem, setEditingItem] = useState(null)
   const { user, logout } = useAuth()
   const toast = useToast()
@@ -45,12 +46,15 @@ const Dashboard = () => {
 
   useEffect(() => {
     const fetchdata = async () => {
+      setLoading(true);
       try {
         const data = await apiFetch("/api/menu");
         setMenu(data);
       } catch (error) {
         console.error("Fetch failed", error);
         navigate('/');
+      } finally {
+        setLoading(false);
       }
     };
     fetchdata();
@@ -87,7 +91,7 @@ const Dashboard = () => {
         
         {/* Left Side: Explore Menu */}
         <div className="w-full lg:w-2/3 bg-[#E5D9B6] rounded-xl border-[3px] border-[#2F3D2B] shadow-[8px_8px_0px_#2F3D2B] flex flex-col overflow-hidden">
-          <MenuList menu={menu} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
+          <MenuList menu={menu} loading={loading} deleteMenuItem={deleteMenuItem} setEditingItem={setEditingItem} />
         </div>
         
         {/* Right Side: Add Item and QR Code */}

@@ -5,10 +5,12 @@ import { API } from "../../config/api"
 import { apiFetch } from "../../services/api"
 import { useAuth } from "../../context/AuthContext"
 import { useToast } from "../../context/ToastContext"
+import { OrderCardSkeleton } from "../../components/Skeleton"
 
 const Orders = () => {
     const navigate = useNavigate()
     const [orders, setOrders] = useState([])
+    const [loading, setLoading] = useState(true)
     const [error, setError] = useState("");
     const { user, logout } = useAuth()
     const toast = useToast()
@@ -22,6 +24,8 @@ const Orders = () => {
             setOrders(data);
         } catch (err) {
             setError(err.message || "Something went wrong :");
+        } finally {
+            setLoading(false);
         }
     }
     
@@ -115,7 +119,13 @@ const Orders = () => {
 
                 {error && <p className="bg-red-500/10 border-2 border-red-500 text-red-600 p-3 rounded-xl text-center font-bold shadow-[4px_4px_0px_#ef4444] mb-8">{error}</p>}
 
-                {orders.length === 0 && !error ? (
+                {loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <OrderCardSkeleton />
+                        <OrderCardSkeleton />
+                        <OrderCardSkeleton />
+                    </div>
+                ) : orders.length === 0 && !error ? (
                     <div className="flex flex-col items-center justify-center py-20 sm:py-32 bg-[#E5D9B6] border-[3px] border-[#2F3D2B] rounded-2xl shadow-[8px_8px_0px_#2F3D2B] px-4 text-center">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 sm:h-20 sm:w-20 text-[#2F3D2B]/50 mb-6 drop-shadow-[2px_2px_0px_#2F3D2B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
