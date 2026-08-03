@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { apiFetch } from "../../services/api"
+import { useToast } from "../../context/ToastContext"
 
 const EditMenuItemForm = ({ item, close, updatedItem }) => {
 
@@ -8,6 +9,7 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
     const [category, setCategory] = useState(item.category)
     const [isAvailable, setIsAvailable] = useState(item.isAvailable)
     const [error, setError] = useState("")
+    const toast = useToast()
 
     const handleSubmit = async (e) => {
         setError("")
@@ -19,8 +21,10 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
             });
             updatedItem(data.item)
             close(null)
+            toast.success("Menu item updated!")
         } catch (err) {
             setError(err.message || "Request failed")
+            toast.error(err.message || "Failed to update item")
         }
     }
 

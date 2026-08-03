@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { apiFetch } from "../../services/api"
+import { useToast } from "../../context/ToastContext"
 
 const AddMenuItemForm = ({ addMenuItems }) => {
   const [name, setName] = useState("")
   const [price, setPrice] = useState("")
   const [category, setCategory] = useState("")
   const [error, setError] = useState("")
+  const toast = useToast()
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,8 +21,10 @@ const AddMenuItemForm = ({ addMenuItems }) => {
       setName("")
       setPrice("")
       setCategory("")
+      toast.success("Menu item added successfully!")
     } catch (err) {
       setError(err.message || "Something went wrong")
+      toast.error(err.message || "Failed to add menu item")
     }
   }
   return (

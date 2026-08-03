@@ -7,6 +7,7 @@ import QRCode from "react-qr-code"
 
 import { apiFetch } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
 const APP_URL = import.meta.env.VITE_APP_URL
 
 const Dashboard = () => {
@@ -14,6 +15,7 @@ const Dashboard = () => {
   const [menu, setMenu] = useState([])
   const [editingItem, setEditingItem] = useState(null)
   const { user, logout } = useAuth()
+  const toast = useToast()
 
   const decoded = user || { id: "" }
 
@@ -34,8 +36,10 @@ const Dashboard = () => {
         method: 'DELETE',
       });
       setMenu(prev => prev.filter(item => item._id !== id));
+      toast.success("Menu item deleted");
     } catch (error) {
       console.error(error);
+      toast.error("Failed to delete menu item");
     }
   }
 

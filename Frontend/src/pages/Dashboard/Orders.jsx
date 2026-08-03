@@ -4,12 +4,14 @@ import { useNavigate } from "react-router-dom"
 import { API } from "../../config/api"
 import { apiFetch } from "../../services/api"
 import { useAuth } from "../../context/AuthContext"
+import { useToast } from "../../context/ToastContext"
 
 const Orders = () => {
     const navigate = useNavigate()
     const [orders, setOrders] = useState([])
     const [error, setError] = useState("");
     const { user, logout } = useAuth()
+    const toast = useToast()
     const restaurantId = user?.id || null
 
     async function getOrders() {
@@ -53,6 +55,7 @@ const Orders = () => {
                 method: 'PATCH',
                 body: JSON.stringify({ "status": status }),
             });
+            toast.info(`Order status updated to "${status}"`);
             if (status === "completed") {
                 await getOrders()
                 setTimeout(() => {
@@ -63,6 +66,7 @@ const Orders = () => {
             }
         } catch (err) {
             setError(err.message || "Something went wrong :");
+            toast.error(err.message || "Failed to update status");
         }
     }
 
