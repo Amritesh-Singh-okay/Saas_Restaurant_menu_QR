@@ -13,7 +13,7 @@ const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
   const [editingItem, setEditingItem] = useState(null)
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
 
   const decoded = user || { id: "" }
 
