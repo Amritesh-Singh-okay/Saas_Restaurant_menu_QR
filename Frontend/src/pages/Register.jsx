@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from 'react-router-dom';
-import { API } from "../config/api"
+import { apiFetch } from "../services/api";
 
 const Register = () => {
   const [name, setName] = useState("")
@@ -17,29 +17,18 @@ const Register = () => {
       setError("Name, email and password are required")
       return
     }
-    let res
     try {
-      res = await fetch(`${API}/api/auth/register`, {
+      await apiFetch("/api/auth/register", {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ name, email, password }),
-      })
-    } catch (error) {
-      setError("Something went wrong :")
-      return
-    }
-    const data = await res.json()
-    if (!res.ok) {
-      setError(data.message || "Something went wrong")
-    } else {
+      });
       setEmail("")
       setPassword("")
       setName("")
       navigate('/login')
+    } catch (err) {
+      setError(err.message || "Something went wrong")
     }
-
   }
   return (
     <div className="flex justify-center items-center min-h-screen bg-[#40513B] p-4 font-sans">

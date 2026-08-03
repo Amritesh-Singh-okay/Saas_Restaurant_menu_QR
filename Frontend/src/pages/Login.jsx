@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { API } from "../config/api"
+import { apiFetch } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 
 const Login = () => {
@@ -10,14 +11,13 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("");
   const navigate = useNavigate()
+  const { login } = useAuth()
 
   const handleEmail = (e) => {
     setEmail(e.target.value)
-
   }
   const handlePassword = (e) => {
     setPassword(e.target.value)
-
   }
 
   const handleSubmit = async (e) => {
@@ -27,31 +27,18 @@ const Login = () => {
       setError("email or password cant be empty")
       return
     }
-    let res
     try {
-      res = await fetch(`${API}/api/auth/login`, {
+      const data = await apiFetch("/api/auth/login", {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({ email, password }),
-      })
-    } catch (error) {
-      setError("Something went wrong :")
-      return
-    }
-    console.log("res => ", res);
-    const data = await res.json()
-    if (!res.ok) {
-      // console.log("this works");
-      setError(data.message || "Something went wrong")
-    } else {
-      localStorage.setItem("token", data.token)
-      setEmail("")
-      setPassword("")
+      });
+      login(data.token);
+      setEmail("");
+      setPassword("");
       navigate('/dashboard');
+    } catch (err) {
+      setError(err.message || "Something went wrong");
     }
-
   }
 
 

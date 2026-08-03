@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { API } from "../../config/api"
+import { apiFetch } from "../../services/api"
 
 const AddMenuItemForm = ({ addMenuItems }) => {
   const [name, setName] = useState("")
@@ -10,29 +10,18 @@ const AddMenuItemForm = ({ addMenuItems }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("")
-    let res
     try {
-      const token = localStorage.getItem("token")
-      res = await fetch(`${API}/api/menu/addMenuItem`, {
+      const data = await apiFetch("/api/menu/addMenuItem", {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
         body: JSON.stringify({ name, price, category }),
-      })
-    } catch (error) {
-      setError("Something went wrong :")
-      return
+      });
+      addMenuItems(data)
+      setName("")
+      setPrice("")
+      setCategory("")
+    } catch (err) {
+      setError(err.message || "Something went wrong")
     }
-    const data = await res.json()
-    if (!res.ok) {
-      return setError(data.message || "Something went wrong")
-    }
-    addMenuItems(data)
-    setName("")
-    setPrice("")
-    setCategory("")
   }
   return (
     <div className="flex-1 w-full mx-auto p-8 flex flex-col justify-center bg-[#E5D9B6]">

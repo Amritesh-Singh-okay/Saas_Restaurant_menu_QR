@@ -1,91 +1,68 @@
 import { useEffect, useState } from "react"
 import { io } from "socket.io-client"
-import { jwtDecode } from "jwt-decode"
 import { useNavigate } from "react-router-dom"
 import { API } from "../../config/api"
+import { apiFetch } from "../../services/api"
+import { useAuth } from "../../context/AuthContext"
 
 const Orders = () => {
     const navigate = useNavigate()
     const [orders, setOrders] = useState([])
     const [error, setError] = useState("");
+    const { user } = useAuth()
+    const restaurantId = user?.id || null
 
-    const token = localStorage.getItem("token")
-    let decoded = { id: "" }
-    let restaurantId = null
-    if (token) {
-        try {
-            decoded = jwtDecode(token)
-            restaurantId = decoded.id
-        } catch (e) { }
-    }
-    
     async function getOrders() {
-        let res
+        if (!restaurantId) return;
         setError("")
         try {
-            res = await fetch(`${API}/api/orders/${restaurantId}`, {
-                method: 'GET',
-            })
-        } catch (error) {
-            setError("Something went wrong :")
-            return
+            const data = await apiFetch(`/api/orders/${restaurantId}`);
+            setOrders(data);
+        } catch (err) {
+            setError(err.message || "Something went wrong :");
         }
-        const data = await res.json()
-        if (!res.ok) {
-            return setError(data.message || "Something went wrong")
-        }
-
-        setOrders(data)
     }
     
     useEffect(() => {
-    const socket = io(API, {
-        transports: ["websocket"],
-        withCredentials: true
-    })
+        if (!restaurantId) return;
+        const socket = io(API, {
+            transports: ["websocket"],
+            withCredentials: true
+        })
 
-    socket.emit("join_restaurant", restaurantId)
+        socket.emit("join_restaurant", restaurantId)
 
-    socket.on("new_order", () => {
-        console.log("New order received")
-        getOrders()
-    })
+        socket.on("new_order", () => {
+            console.log("New order received")
+            getOrders()
+        })
 
-    return () => {
-        socket.disconnect()
-    }
-}, [restaurantId])
+        return () => {
+            socket.disconnect()
+        }
+    }, [restaurantId])
     
     useEffect(() => {
         getOrders()
-    }, [])
+    }, [restaurantId])
 
     const handleclick = async (orderID, status) => {
-        let res
         setError("")
         try {
-            res = await fetch(`${API}/api/orders/${orderID}`, {
+            await apiFetch(`/api/orders/${orderID}`, {
                 method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
                 body: JSON.stringify({ "status": status }),
-            })
-        } catch (error) {
-            setError("Something went wrong :")
-            return
-        }
-        const data = await res.json()
-        if (!res.ok) {
-            return setError(data.message || "Something went wrong")
-        }
-        if (status === "completed") {
-            await getOrders()
-            setTimeout(() => {
-                setOrders(prev => prev.filter(o => o._id !== orderID))
-            }, 5000)
-        } else {
-            await getOrders()
+            });
+            if (status === "completed") {
+                await getOrders()
+                setTimeout(() => {
+                    setOrders(prev => prev.filter(o => o._id !== orderID))
+                }, 5000)
+            } else {
+                await getOrders()
+            }
+        } catch (err) {
+            setError(err.message || "Something went wrong :");
         }
     }
 

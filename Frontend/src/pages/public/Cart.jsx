@@ -1,7 +1,7 @@
 import { useCart } from "../../context/CartContext.jsx"
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { API } from "../../config/api"
+import { apiFetch } from "../../services/api"
 
 const Cart = () => {
     const { cart, AddToCart, decrease, clearCart } = useCart();
@@ -29,11 +29,8 @@ const Cart = () => {
         const customerName = name?.trim() || "Guest"
 
         try {
-            const res = await fetch(`${API}/api/orders`, {
+            const data = await apiFetch("/api/orders", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
                 body: JSON.stringify({
                     customerName,
                     items: cart.map(item => ({
@@ -41,13 +38,7 @@ const Cart = () => {
                         quantity: item.quantity
                     }))
                 }),
-            })
-
-            const data = await res.json()
-
-            if (!res.ok) {
-                return setError(data.message || "Order failed")
-            }
+            });
 
             clearCart()
             setName("")
@@ -59,9 +50,8 @@ const Cart = () => {
                     time: Date.now()
                 })
             )
-
         } catch (err) {
-            setError("Server error")
+            setError(err.message || "Order failed");
         } finally {
             setLoading(false)
         }

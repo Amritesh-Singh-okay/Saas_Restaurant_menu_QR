@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { API } from "../../config/api"
+import { apiFetch } from "../../services/api"
 
 const EditMenuItemForm = ({ item, close, updatedItem }) => {
 
@@ -12,25 +12,15 @@ const EditMenuItemForm = ({ item, close, updatedItem }) => {
     const handleSubmit = async (e) => {
         setError("")
         e.preventDefault();
-        let res
         try {
-            const token = localStorage.getItem("token")
-            res = await fetch(`${API}/api/menu/updateMenuItem/${item._id}`, {
+            const data = await apiFetch(`/api/menu/updateMenuItem/${item._id}`, {
                 method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: `Bearer ${token}`
-                },
                 body: JSON.stringify({ name, price, category, isAvailable }),
-            })
-            const data = await res.json()
-            if (!res.ok) {
-                return setError(data.message || "Something went wrong")
-            }
+            });
             updatedItem(data.item)
             close(null)
-        } catch (error) {
-            setError("Request failed")
+        } catch (err) {
+            setError(err.message || "Request failed")
         }
     }
 

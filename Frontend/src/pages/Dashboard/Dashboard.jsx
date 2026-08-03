@@ -3,24 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import MenuList from "./MenuList";
 import AddMenuItemForm from "./AddMenuItemForm";
 import EditMenuItemForm from "./EditMenuItemForm";
-import { jwtDecode } from "jwt-decode"
 import QRCode from "react-qr-code"
 
-import { API } from "../../config/api"
+import { apiFetch } from "../../services/api";
+import { useAuth } from "../../context/AuthContext";
 const APP_URL = import.meta.env.VITE_APP_URL
 
 const Dashboard = () => {
   const navigate = useNavigate()
   const [menu, setMenu] = useState([])
   const [editingItem, setEditingItem] = useState(null)
+  const { user } = useAuth()
 
-  const token = localStorage.getItem("token")
-  let decoded = { id: "" }
-  if (token) {
-    try {
-      decoded = jwtDecode(token)
-    } catch(e) {}
-  }
+  const decoded = user || { id: "" }
 
   function updateMenuItem(updatedItem) {
     setMenu(prev =>
@@ -34,44 +29,28 @@ const Dashboard = () => {
     setMenu(prev => [...prev, newItem])
   }
   const deleteMenuItem = async (id) => {
-    let res
     try {
-      res = await fetch(`${API}/api/menu/deleteMenuItem/${id}`, {
+      await apiFetch(`/api/menu/deleteMenuItem/${id}`, {
         method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-      })
-      if (res.ok) {
-        setMenu(prev => prev.filter(item => item._id !== id))
-      }
+      });
+      setMenu(prev => prev.filter(item => item._id !== id));
     } catch (error) {
-      console.error(error)
+      console.error(error);
     }
   }
 
   useEffect(() => {
     const fetchdata = async () => {
       try {
-        const res = await fetch(`${API}/api/menu`, {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-        })
-        if (!res.ok) {
-          return navigate('/');
-        }
-        const data = await res.json()
-        setMenu(data)
+        const data = await apiFetch("/api/menu");
+        setMenu(data);
       } catch (error) {
         console.error("Fetch failed", error);
+        navigate('/');
       }
-    }
-    fetchdata()
-  }, [navigate])
+    };
+    fetchdata();
+  }, [navigate]);
 
   return (
     <div className="min-h-screen bg-[#40513B] py-10 px-4 flex flex-col items-center">
