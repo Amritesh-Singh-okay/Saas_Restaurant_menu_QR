@@ -7,11 +7,13 @@ const AddMenuItemForm = ({ addMenuItems }) => {
   const [price, setPrice] = useState("")
   const [category, setCategory] = useState("")
   const [error, setError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
   const toast = useToast()
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("")
+    setSubmitting(true)
     try {
       const data = await apiFetch("/api/menu/addMenuItem", {
         method: 'POST',
@@ -25,6 +27,8 @@ const AddMenuItemForm = ({ addMenuItems }) => {
     } catch (err) {
       setError(err.message || "Something went wrong")
       toast.error(err.message || "Failed to add menu item")
+    } finally {
+      setSubmitting(false)
     }
   }
   return (
@@ -73,9 +77,20 @@ const AddMenuItemForm = ({ addMenuItems }) => {
 
         <button
           type="submit"
-          className="mt-6 w-full bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black text-lg py-3 px-4 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wide"
+          disabled={submitting}
+          className="mt-6 w-full bg-[#E67E22] border-[3px] border-[#2F3D2B] shadow-[4px_4px_0px_#2F3D2B] text-[#2F3D2B] font-black text-lg py-3 px-4 rounded-xl hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#2F3D2B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all uppercase tracking-wide disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
-          Submit Item
+          {submitting ? (
+            <>
+              <svg className="animate-spin h-5 w-5 text-[#2F3D2B]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <span>Adding Item...</span>
+            </>
+          ) : (
+            "Submit Item"
+          )}
         </button>
       </form>
     </div>
