@@ -6,6 +6,7 @@ import ProtectedRoute from "./components/ProtectedRoute"
 import PublicMenu from "./pages/public/PublicMenu"
 import Order from "./pages/Dashboard/Orders"
 import Cart from "./pages/public/Cart"
+import NotFound from "./pages/NotFound"
 
 import { AuthProvider } from "./context/AuthContext"
 import { ToastProvider } from "./context/ToastContext"
@@ -33,6 +34,7 @@ function App() {
           } />
           <Route path="/menu/:restaurantId" element={<PublicMenu/>} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Analytics />
       </AuthProvider>
