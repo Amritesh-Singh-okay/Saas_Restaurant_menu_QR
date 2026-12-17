@@ -1,5 +1,5 @@
 /* Restaurant workspace */
-.staff-bar { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(12px); }
+.staff-bar { position: sticky; top: 0; z-index: 2; }
 .staff-skip {
   position: absolute;
   top: 8px;
@@ -98,6 +98,8 @@
 .inventory-tools { padding: 21px 24px; flex-wrap: wrap; }
 .inventory .search { width: min(100%, 265px); }
 .item-row {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 72px;
   display: grid;
   grid-template-columns: 78px minmax(0, 1fr) calc(44px + 4.3rem) auto auto;
   align-items: center;
@@ -166,6 +168,9 @@
 .staff-tag.live, .preparing .staff-tag { color: var(--basil); background: #e6f0d4; }
 .order-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .ticket {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 320px;
+  overflow-clip-margin: 8px;
   position: relative;
   display: flex;
   flex-direction: column;

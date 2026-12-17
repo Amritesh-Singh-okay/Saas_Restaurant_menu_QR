@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Dialog, DishArt, Icon, Notice } from "../../components/UI";
 import Search from "../../components/Search";
+import useMenuSearch from "../../components/useMenuSearch";
 import { money } from "../../components/format";
 import { useToast } from "../../context/useToast";
 import { apiFetch } from "../../services/api";
@@ -86,7 +87,7 @@ export default function MenuList({ menu, edit, update, remove }) {
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
-  const matching = menu.filter(item => (item.name + " " + item.category).toLowerCase().includes(search));
+  const matching = useMenuSearch(menu, search);
   const soldOut = matching.filter(item => !item.isAvailable);
   const results = filter === "all" ? matching : soldOut;
 

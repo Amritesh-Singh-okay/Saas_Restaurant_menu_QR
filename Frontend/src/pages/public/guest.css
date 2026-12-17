@@ -6,7 +6,7 @@
   font-weight: 700;
 }
 .guest-bar > div { position: relative; }
-.guest-bar { position: sticky; top: 0; z-index: 4; backdrop-filter: blur(12px); }
+.guest-bar { position: sticky; top: 0; z-index: 4; }
 .guest-bar .brand { font-size: min(2.18rem, 3.7vw); }
 .guest-tabs { gap: 32px; }
 .demo-note, .back-to-menu.text-link { display: none; }
@@ -183,7 +183,13 @@ html:has(.guest-bar) { scroll-padding-top: calc(100px + env(safe-area-inset-top)
 .categories .pill:hover { border-color: var(--tomato); }
 .categories .pill[aria-pressed="true"] { background: var(--tomato); color: white; border-color: var(--tomato); }
 .dish-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.dish { display: flex; flex-direction: column; transition: box-shadow .2s; }
+.dish {
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .2s;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 360px;
+}
 .dish-picture {
   position: relative;
   isolation: isolate;
@@ -393,7 +399,7 @@ html:has(.guest-bar) { scroll-padding-top: calc(100px + env(safe-area-inset-top)
   .sort-control { width: auto; padding: 0 14px; }
   .sort-control span { display: block; max-width: 24vw; font-size: .82rem; }
   .dish-grid { grid-template-columns: minmax(0, 1fr); }
-  .dish { flex-direction: row; }
+  .dish { flex-direction: row; contain-intrinsic-block-size: auto 155px; }
   .dish-picture { width: 36%; flex: none; border-radius: 19px 0 0 19px; }
   .dish-picture .dish-art { width: 95%; }
   .save-dish { top: 2px; right: auto; left: 2px; }

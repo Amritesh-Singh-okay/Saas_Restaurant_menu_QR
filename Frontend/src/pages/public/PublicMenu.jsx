@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowDownUp, CakeSlice, ChevronDown, CupSoda, Grid2X2, Hamburger, Heart, Pizza, Salad,
@@ -10,6 +10,7 @@ import { apiFetch } from "../../services/api";
 import { MenuItemSkeleton } from "../../components/Skeleton";
 import { DishArt, Empty, Icon, Rays } from "../../components/UI";
 import Search from "../../components/Search";
+import useMenuSearch from "../../components/useMenuSearch";
 import { money } from "../../components/format";
 import { GuestHeader, Quantity } from "./GuestUI";
 import demoMenu from "./demoMenu";
@@ -146,13 +147,14 @@ export default function PublicMenu() {
     return () => controller.abort();
   }, [restaurantId, demo, attempt]);
 
-  const available = menu?.filter(item => !favourites || saved.includes(item._id)) || [];
+  const available = useMemo(() => {
+    if (!menu) return [];
+    return favourites ? menu.filter(item => saved.includes(item._id)) : menu;
+  }, [menu, favourites, saved]);
   const filters = [...new Set(available.map(item => item.category || "Other"))];
   const selection = filters.includes(category) ? category : null;
-  const results = available.filter(item => (
-    (!selection || (item.category || "Other") === selection) &&
-    [item.name, item.category, item.description].join(" ").toLowerCase().includes(query.toLowerCase().trim())
-  ));
+  const matches = useMenuSearch(available, query);
+  const results = matches.filter(item => !selection || (item.category || "Other") === selection);
   if (sort === "low") results.sort((a, b) => a.price - b.price);
   if (sort === "high") results.sort((a, b) => b.price - a.price);
   if (sort === "name") results.sort((a, b) => a.name.localeCompare(b.name));
