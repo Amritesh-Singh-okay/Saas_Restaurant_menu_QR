@@ -1,60 +1,40 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
+import { AuthContext } from "./useAuth";
 
-const AuthContext = createContext();
+function session(token) {
+  if (!token) return null;
+  try {
+    const user = jwtDecode(token);
+    if (user.exp && user.exp * 1000 < Date.now()) return null;
+    return { token, user };
+  } catch {
+    return null;
+  }
+}
 
-export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem("token"));
-  const [user, setUser] = useState(null);
+export function AuthProvider({ children }) {
+  const [current, setCurrent] = useState(() => session(localStorage.getItem("token")));
 
   useEffect(() => {
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        // Check if token expired (decoded.exp is in seconds, Date.now() is in ms)
-        if (decoded.exp && decoded.exp * 1000 < Date.now()) {
-          logout();
-        } else {
-          setUser(decoded);
-        }
-      } catch (err) {
-        logout();
-      }
-    } else {
-      setUser(null);
-    }
-  }, [token]);
+    if (!current) localStorage.removeItem("token");
+  }, [current]);
 
-  const login = (newToken) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
-  };
-
-  const logout = () => {
+  function logout() {
     localStorage.removeItem("token");
-    setToken(null);
-    setUser(null);
-  };
+    setCurrent(null);
+  }
+
+  function login(token) {
+    const next = session(token);
+    if (!next) throw new Error("Your session is invalid. Please log in again.");
+    localStorage.setItem("token", token);
+    setCurrent(next);
+  }
 
   return (
-    <AuthContext.Provider
-      value={{
-        token,
-        user,
-        login,
-        logout,
-        isAuthenticated: !!token,
-      }}
-    >
+    <AuthContext.Provider value={{ ...current, login, logout, isAuthenticated: !!current }}>
       {children}
     </AuthContext.Provider>
   );
-};
-
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-};
+}

@@ -1,5 +1,26 @@
+# Dependencies and generated files
 node_modules/
-.env
+dist/
+dist-ssr/
+coverage/
+*.log
 .DS_Store
+
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local agent tools
+/.agents/
+/skills-lock.json
+
+# Personal notes and study materials
+/docs/
+/DineQR_Interview_MasterSheet.html
+/Improvment.md
+/New Text Document.md
 *.txt
 *.md
+!/README.md

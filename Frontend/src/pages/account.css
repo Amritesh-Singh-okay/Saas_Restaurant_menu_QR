@@ -1,0 +1,91 @@
+.account {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 4vh, 52px);
+}
+.account .topbar { width: 100%; }
+.account .brand { font-size: min(2.18rem, 7vw); }
+.demo-link { font-size: min(.92rem, 4vw); }
+.account-side {
+  width: min(92%, 1080px);
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: stretch;
+  margin-block: auto;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 16px 50px -18px #79380535, 0 4px 0 #7335070a;
+}
+.account-art {
+  background: #cc300a url(/poster.webp) 9% top / cover;
+  mask: radial-gradient(10px at right, transparent 92%, black 100%) 0 0 / 100% 24px;
+}
+.account-panel {
+  width: min(84%, 410px);
+  margin: auto;
+  padding-block: clamp(42px, 6.5vh, 82px);
+}
+.account-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--basil);
+  font-weight: 800;
+  font-size: .78rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.account-panel h1 { font-size: clamp(2.3rem, 4vw, 3.08rem); }
+.account-panel .intro { margin: 12px 0 28px; font-size: 1.04rem; }
+.account-panel small { display: block; margin-top: 7px; }
+.account-panel .field { background: #fffbf3; }
+.account-panel .btn { min-height: 54px; margin-top: 5px; font-size: 1.06rem; }
+.account-switch { text-align: center; margin-top: 18px; }
+.account-switch a { margin-left: 3px; min-height: 44px; }
+.account footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .93rem;
+  padding: 0 4vw max(24px, env(safe-area-inset-bottom));
+}
+@media (max-height: 825px) {
+  .account { gap: 22px; }
+  .account-side { width: min(92%, 1000px); }
+  .account-panel { padding-block: 30px; }
+  .account-panel .intro { margin-block: 9px 20px; }
+  .account-panel .stack { gap: 14px; }
+  .account-panel .field input { height: 46px; }
+  .account-switch { margin-top: 10px; }
+}
+@media (max-width: 800px) {
+  .account { gap: 20px; }
+  .account-side { max-width: 510px; grid-template-columns: 1fr; border-radius: 20px; }
+  .account-art {
+    height: clamp(110px, 18svh, 218px);
+    background-position: center 78%;
+    mask: radial-gradient(8px at bottom, transparent 93%, black 100%) 0 0 / 20px 100%;
+  }
+  .account-panel { width: 88%; padding-block: 26px 18px; }
+  .account-panel h1 { font-size: min(8.5vw, 2.7rem); }
+  .account-label { margin-bottom: 10px; font-size: .73rem; }
+  .account-panel .intro { font-size: .97rem; margin: 8px 0 20px; }
+  .account-panel .stack { gap: 14px; }
+  .account-panel .field input { height: 48px; }
+  .account-switch { margin-top: 12px; font-size: .91rem; }
+  .account footer { font-size: .84rem; }
+}
+@media (max-width: 370px) {
+  .account .brand { font-size: min(1.4rem, 7vw); }
+  .demo-link { padding-inline: 10px; }
+}
+.account-panel .field input::placeholder { font-size: min(1rem, 4.4vw); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .account-art { display: none; }
+  .account-side { grid-template-columns: 1fr; max-width: 530px; }
+}

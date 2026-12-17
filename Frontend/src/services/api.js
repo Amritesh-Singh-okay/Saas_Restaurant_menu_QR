@@ -23,7 +23,7 @@ export async function apiFetch(endpoint, options = {}) {
   let data;
   try {
     data = await response.json();
-  } catch (err) {
+  } catch {
     data = null;
   }
 
