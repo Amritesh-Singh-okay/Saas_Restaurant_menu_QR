@@ -1,19 +1,28 @@
 # DineQR
 
-DineQR lets restaurant guests scan a QR code, order from their phone, and get a pickup number without creating an account. Staff see each order arrive on a live dashboard and can mark it as preparing or completed.
+DineQR is a menu and ordering app for cafés and restaurants with a pickup counter. You scan a QR code, pick your food and place the order from your phone. Only the restaurant needs an account.
+
+The part I wanted to get right was what happens after you tap **Place order**. The kitchen should see the order without having to refresh the page, and you should know which number to listen for at the counter.
+
+## Demo
+
+![A guest scans the menu QR code and orders a Margherita pizza and lemonade. Pickup number 1 appears on both the phone and the kitchen dashboard.](docs/dineqr-demo.gif)
+
+Watch for **#1** on both screens when Asha places her ₹328 order. This was recorded locally in two browser sessions, with the guest window set to phone size. To try it yourself, use the QR code from [your own dashboard](#try-it-out).
 
 ## Features
 
-- **One QR code per restaurant.** The code opens the restaurant's current menu, so staff can change dishes and prices without replacing it.
-- **Menu management.** Add, edit, or remove dishes, set their prices and categories, and mark items as sold out.
-- **Guest checkout.** Guests can change quantities, review their total in rupees, and optionally add a name. The cart survives a page refresh.
-- **Live kitchen queue.** Incoming orders appear automatically with their pickup number, item quantities, and total. Completed orders leave the active queue.
+- **One QR code per restaurant.** The code points to the menu URL. If a price changes, you can edit it without printing a new code.
+- **Menu management.** Staff can add, edit and remove dishes. If something runs out, they can mark it as sold out without deleting it.
+- **Search and filters.** Guests can browse by category and sort by price or name. Both guest and staff search use Fuse.js, so typing `piza` still finds pizza.
+- **Favourites and cart.** The browser saves your favourites and cart separately for each restaurant, even after a refresh.
+- **Kitchen dashboard.** Staff see the items, quantities, total and pickup number. They can mark an order as preparing and then complete it to remove it from the queue.
 
 ## How an order reaches the kitchen
 
-1. The guest scans the QR code to open `/menu/:restaurantId`. Checkout sends item IDs and quantities to `POST /api/orders`.
-2. The Express API looks up the menu prices, calculates the total, and saves the order in MongoDB with the restaurant's next pickup number.
-3. The API emits a `new_order` event to that restaurant's Socket.IO room. The kitchen dashboard refreshes its queue, and the guest sees the pickup number on their phone.
+1. The QR code opens `/menu/:restaurantId`. At checkout, the React app sends the dish IDs, quantities and an optional pickup name to `POST /api/orders`.
+2. The Express API looks up the prices in MongoDB and calculates the total. This way, even if someone changes a price in the browser, the server still uses the restaurant's price.
+3. The server saves the order and sends a `new_order` event to that restaurant's Socket.IO room. The kitchen dashboard fetches the updated queue, and the guest gets the pickup number in the API response.
 
 ## Project structure
 
@@ -71,6 +80,14 @@ In a second terminal, start the frontend from the same directory.
 npm --prefix Frontend run dev
 ```
 
-Open [DineQR locally](http://localhost:5173), register a restaurant, sign in, and add a dish. Leave **Orders** open in one window and open the QR code's menu link in another. Place an order and watch the same pickup number appear in both windows.
+## Try it out
+
+For a quick look, open the [demo menu](http://localhost:5173/). It runs with just the frontend. Demo checkout gives you a sample pickup number and skips the kitchen.
+
+To try the full flow shown in the GIF, run both servers.
+
+1. [Register a restaurant](http://localhost:5173/register), log in and add a couple of dishes.
+2. Click **View menu** to open the guest menu in a new tab. In the staff tab, switch to **Orders**.
+3. Place an order in the guest tab. Check that the pickup number matches the ticket in the staff tab.
 
 **Testing with a phone.** Connect the phone and computer to the same Wi-Fi. Replace `localhost` in `FRONTEND_URL`, `VITE_APP_URL`, and `VITE_API_URL` with the computer's LAN IP, keeping the ports shown above. Restart the API and run `npm --prefix Frontend run dev -- --host 0.0.0.0` so the phone can reach the menu and API. Open the dashboard and scan its QR code.
